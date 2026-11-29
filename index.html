@@ -241,8 +241,6 @@ a.sub:hover { color: var(--ink); }
 .field input::placeholder, .field textarea::placeholder { color: var(--dim); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--hair); border-radius: 999px; padding: 10px 16px; font-size: 15px; }
-.orc-chips { transition: opacity .18s, transform .18s; }
-.orc-chips.swap { opacity: 0; transform: translateY(6px); }
 .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .send { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .send-btn { background: var(--ink); color: var(--paper); padding: 18px 26px; display: inline-flex; gap: 12px; align-items: center; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
@@ -586,7 +584,7 @@ body.player-idle .fab { opacity: 0; pointer-events: none; }
 <!-- formulário "fantasma" pro Netlify reconhecer o contato na publicação; o visível é desenhado pelo script -->
 <form name="contato" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
   <input type="hidden" name="form-name" value="contato">
-  <input type="hidden" name="subject"><input name="bot"><input name="nome"><input name="email"><input name="marca"><input name="tipo"><input name="orcamento"><textarea name="mensagem"></textarea>
+  <input type="hidden" name="subject"><input name="bot"><input name="nome"><input name="email"><input name="marca"><input name="tipo"><textarea name="mensagem"></textarea>
 </form>
 <div id="app"></div>
 <button class="fab" id="fab" type="button" hidden><i></i>Painel de vídeos</button>
@@ -644,9 +642,8 @@ const STR = {
   fNome: { pt: "Seu nome", en: "Your name" }, fNomePh: { pt: "Como posso te chamar?", en: "What should I call you?" },
   fMail: { pt: "E-mail", en: "Email" }, fMailPh: { pt: "voce@empresa.com", en: "you@company.com" },
   fMarca: { pt: "Marca / empresa", en: "Brand / company" }, fMarcaPh: { pt: "Nome da marca", en: "Brand name" },
-  fTipo: { pt: "Tipo de projeto", en: "Project type" }, fOrc: { pt: "Orçamento", en: "Budget" },
+  fTipo: { pt: "Tipo de projeto", en: "Project type" },
   tipos: { pt: ["Animação de logo", "Identidade em movimento", "Motion para redes sociais", "Vídeo explicativo", "Outro"], en: ["Logo animation", "Motion identity", "Social media motion", "Explainer video", "Other"] },
-  naoSei: { pt: "Ainda não sei", en: "Not sure yet" },
   msgObrig: { pt: "Conta a tua ideia na mensagem pra eu entender o projeto.", en: "Tell me your idea in the message so I can understand the project." },
   fMsg: { pt: "Mensagem", en: "Message" }, fMsgPh: { pt: "Conta a ideia, o prazo e onde o vídeo vai aparecer.", en: "Share the idea, the deadline and where the video will live." },
   enviar: { pt: "Enviar mensagem", en: "Send message" }, ouEscreve: { pt: "Ou escreve direto pro e-mail ao lado.", en: "Or write straight to the email on the side." },
@@ -1040,7 +1037,6 @@ function contatoHTML() {
         </div>
         <label class="field" for="fMarca"><span class="fl">${S("fMarca")}</span><input id="fMarca" placeholder="${S("fMarcaPh")}"></label>
         <div class="field"><span class="fl">${S("fTipo")}</span><div class="chips" data-chips>${S("tipos").map((c, i) => `<button type="button" class="chip${i === 1 ? " on" : ""}">${c}</button>`).join("")}</div></div>
-        <div class="field"><span class="fl">${S("fOrc")}</span><div class="chips orc-chips" data-chips id="orcChips">${orcChips(1)}</div></div>
         <label class="field" for="fMsg"><span class="fl">${S("fMsg")}</span><textarea id="fMsg" placeholder="${S("fMsgPh")}"></textarea></label>
         <div class="send"><button class="send-btn" type="submit">${S("enviar")} <span>→</span></button><span class="dim" style="font-size:15px" id="sendNote">${S("ouEscreve")}</span></div>
       </form>
@@ -1427,24 +1423,12 @@ function setupRotator() {
 }
 
 /* =========== Contato =========== */
-/* faixas de orçamento por tipo de projeto (mesma ordem da lista "tipos") */
-const ORCS = [
-  ["US$ 500–1k", "US$ 1k+"],                 // Logo animation
-  ["US$ 2–4k", "US$ 4–8k", "US$ 8–10k+"],     // Motion identity
-  ["US$ 1–2k", "US$ 2–4k", "US$ 4k+"],        // Social media motion
-  ["US$ 2–4k", "US$ 4–8k", "US$ 8–10k+"],     // Explainer video
-  ["US$ 500–2k", "US$ 2–5k", "US$ 5k+"],      // Outro
-];
-const OUTRO = ORCS.length - 1;
-const orcChips = t => [...(ORCS[t] || ORCS[OUTRO]), S("naoSei")].map(c => `<button type="button" class="chip">${c}</button>`).join("");
 function afterContato() {
   const bind = g => $$(".chip", g).forEach(c => c.addEventListener("click", () => { $$(".chip", g).forEach(x => x.classList.remove("on")); c.classList.add("on"); }));
   $$("[data-chips]").forEach(bind);
-  /* trocou o tipo: troca as faixas de orçamento com uma animação curta */
-  const tipos = $$("[data-chips]")[0], orc = $("#orcChips");
+  /* "Outro" (último tipo) deixa a mensagem obrigatória */
+  const tipos = $$("[data-chips]")[0], OUTRO = $$(".chip", tipos).length - 1;
   $$(".chip", tipos).forEach((c, i) => c.addEventListener("click", () => {
-    orc.classList.add("swap");
-    setTimeout(() => { orc.innerHTML = orcChips(i); bind(orc); orc.classList.remove("swap"); }, 180);
     $("#fMsg").placeholder = i === OUTRO ? S("msgObrig") : S("fMsgPh");
   }));
   /* envia pro Netlify Forms; o Netlify manda por e-mail pro Emanuel */
@@ -1453,13 +1437,13 @@ function afterContato() {
     const note = $("#sendNote"), btn = $(".send-btn");
     const ok = $("#fNome").value.trim() && /\S+@\S+\.\S+/.test($("#fMail").value);
     if (!ok) { note.textContent = S("sendErr"); return; }
-    const tipoOn = $$(".chip", $$("[data-chips]")[0]).findIndex(c => c.classList.contains("on"));
+    const tipoOn = $$(".chip", tipos).findIndex(c => c.classList.contains("on"));
     if (tipoOn === OUTRO && !$("#fMsg").value.trim()) { note.textContent = S("msgObrig"); $("#fMsg").focus(); return; }
     const chip = i => { const c = $$("[data-chips]")[i]; const on = c && $(".chip.on", c); return on ? on.textContent : ""; };
     const body = new URLSearchParams({ "form-name": "contato", bot: $("#fBot").value, nome: $("#fNome").value.trim(), email: $("#fMail").value.trim(),
-      marca: $("#fMarca").value.trim(), tipo: chip(0), orcamento: chip(1), mensagem: $("#fMsg").value.trim() });
+      marca: $("#fMarca").value.trim(), tipo: chip(0), mensagem: $("#fMsg").value.trim() });
     /* assunto do e-mail que chega pro Emanuel */
-    body.set("subject", "[Dacosta] Novo pedido · " + [body.get("tipo"), body.get("orcamento"), body.get("nome")].filter(Boolean).join(" · "));
+    body.set("subject", "[Dacosta] Novo pedido · " + [body.get("tipo"), body.get("nome")].filter(Boolean).join(" · "));
     btn.disabled = true; note.textContent = S("sending");
     try {
       const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
