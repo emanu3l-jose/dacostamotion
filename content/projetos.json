@@ -147,7 +147,47 @@
           "nome": "Alexandr Socoloff · @socoloff_alex",
           "foto": "media/eq-produx.jpg"
         }
-      ]
+      ],
+      "bastidores": {
+        "texto": {
+          "en": "Not everything was made on screen. For the paper cards, I printed the layouts and shot them by hand, frame by frame, to keep the real texture of paper in the film.",
+          "pt": "Nem tudo nasceu na tela. Nos cards de papel, imprimi os layouts e fotografei tudo à mão, quadro a quadro, pra manter a textura real do papel no filme."
+        },
+        "itens": [
+          {
+            "video": "media/jc-breakdown.mp4",
+            "formato": "16:9",
+            "legenda": {
+              "en": "Breakdown: layers, type and UI before the final comp.",
+              "pt": "Breakdown: camadas, tipografia e UI antes da composição final."
+            }
+          },
+          {
+            "foto": "media/jc-foto-set.jpg",
+            "formato": "4:5",
+            "legenda": {
+              "en": "The setup: camera over the desk, one photo per frame.",
+              "pt": "O set: câmera em cima da mesa, uma foto por quadro."
+            }
+          },
+          {
+            "video": "media/jc-frame-a-frame.mp4",
+            "formato": "4:5",
+            "legenda": {
+              "en": "The result: printed cards animated frame by frame.",
+              "pt": "O resultado: cards impressos animados quadro a quadro."
+            }
+          },
+          {
+            "foto": "media/jc-foto-papel.jpg",
+            "formato": "4:5",
+            "legenda": {
+              "en": "The prints used in the stop motion.",
+              "pt": "As impressões usadas no stop motion."
+            }
+          }
+        ]
+      }
     },
     {
       "nome": "idea.ai",

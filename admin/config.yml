@@ -96,6 +96,33 @@ collections:
                 fields:
                   - { name: pt, label: "Português", widget: text }
                   - { name: en, label: "Inglês", widget: text }
+              - name: bastidores
+                label: "Bastidores (opcional)"
+                widget: object
+                required: false
+                fields:
+                  - name: texto
+                    label: "Texto curto"
+                    widget: object
+                    required: false
+                    fields:
+                      - { name: pt, label: "Português", widget: text }
+                      - { name: en, label: "Inglês", widget: text }
+                  - name: itens
+                    label: "Fotos e vídeos"
+                    label_singular: Item
+                    widget: list
+                    fields:
+                      - { name: video, label: "Vídeo (MP4 mudo)", widget: file, required: false }
+                      - { name: foto, label: "Foto", widget: image, required: false }
+                      - { name: formato, label: "Formato", widget: select, options: ["16:9", "4:5"], default: "4:5" }
+                      - name: legenda
+                        label: Legenda
+                        widget: object
+                        required: false
+                        fields:
+                          - { name: pt, label: "Português", widget: string }
+                          - { name: en, label: "Inglês", widget: string }
               - name: entregas
                 label: "O que eu fiz (lista curta, uma entrega por linha)"
                 label_singular: Entrega

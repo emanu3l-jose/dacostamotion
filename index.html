@@ -560,6 +560,16 @@ a.channel:hover .val { transform: translateX(6px); }
 @media (max-width: 900px) { .ficha.f5 { grid-template-columns: repeat(2, 1fr); } }
 .channel.secondary { opacity: .7; }
 .step .d { min-height: 88px; }
+.bts { margin-top: 120px; display: flex; flex-direction: column; gap: 40px; }
+.bts-txt { max-width: 760px; }
+.bts figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.bts .m { overflow: hidden; background: #111; }
+.bts .wide .m { aspect-ratio: 16/9; }
+.bts .tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.bts .tall .m { aspect-ratio: 4/5; }
+.bts .m video, .bts .m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bts figcaption { font-size: 14px; line-height: 20px; color: var(--dim); max-width: 380px; }
+@media (max-width: 900px) { .bts .tall { grid-template-columns: 1fr; gap: 28px; } .bts { gap: 24px; } }
 @media (max-width: 560px) { .step .d { min-height: 0; } }
 /* /trabalhos: topo sempre legível sobre vídeo claro */
 .stage .shade-top { height: 200px; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.25) 55%, rgba(0,0,0,0)); }
@@ -652,7 +662,7 @@ const STR = {
   /* trabalhos */
   verProjeto: { pt: "Ver projeto", en: "View project" }, hint: { pt: "Para o mouse por 2 s e a interface some", en: "Stop the mouse for 2 s and the interface fades" },
   ativarSom: { pt: "Ativar som", en: "Turn sound on" }, silenciar: { pt: "Silenciar", en: "Mute" }, projAnt: { pt: "Projeto anterior", en: "Previous project" }, projProx: { pt: "Próximo projeto", en: "Next project" },
-  idioma: { pt: "Idioma", en: "Language" }, verProjetoDe: { pt: "Ver projeto", en: "View project" }, thumbsL: { pt: "Projetos", en: "Projects" },
+  idioma: { pt: "Idioma", en: "Language" }, verProjetoDe: { pt: "Ver projeto", en: "View project" }, bastidores: { pt: "Bastidores", en: "Behind the scenes" }, comoFoiFeito: { pt: "Como foi feito", en: "How it was made" }, thumbsL: { pt: "Projetos", en: "Projects" },
 };
 const S = k => tx(STR[k]);
 
@@ -1011,6 +1021,19 @@ function teamHTML(p) {
 }
 const didHTML = p => (p.entregas || []).length
   ? `<div class="did" data-rv><span class="fl">${S("oQueFiz")}</span><ul>${p.entregas.map((e, k) => `<li><span>${pad(k + 1)}</span>${esc(tx(e))}</li>`).join("")}</ul></div>` : "";
+/* bastidores: breakdown grande + fotos/vídeos verticais com legenda */
+function btsHTML(p) {
+  const b = p.bastidores; if (!b || !(b.itens || []).length) return "";
+  const media = it => it.video ? V(it.video) : `<img src="${esc(it.foto)}" alt="${esc(tx(it.legenda) || "")}" loading="lazy">`;
+  const fig = (it, cls, k) => `<figure class="${cls}" data-rv="scale" style="transition-delay:${(k % 3) * 90}ms"><div class="m">${media(it)}</div>${it.legenda ? `<figcaption>${esc(tx(it.legenda))}</figcaption>` : ""}</figure>`;
+  const wide = b.itens.filter(it => it.formato === "16:9"), tall = b.itens.filter(it => it.formato !== "16:9");
+  return `<div class="bts">
+      <div class="sec-head" style="margin:0" data-rv><p class="label"><span class="sq"></span>${S("bastidores")}</p><p class="sub">${S("comoFoiFeito")}</p></div>
+      ${b.texto ? `<p class="bts-txt h2" data-rv>${esc(tx(b.texto))}</p>` : ""}
+      ${wide.map((it, k) => fig(it, "wide", k)).join("")}
+      ${tall.length ? `<div class="tall">${tall.map((it, k) => fig(it, "", k)).join("")}</div>` : ""}
+    </div>`;
+}
 function projetoHTML(id) {
   const p = PROJECTS.find(x => x.id === id) || PROJECTS[0];
   const i = PROJECTS.indexOf(p);
@@ -1051,6 +1074,7 @@ function projetoHTML(id) {
       <div class="sec-head" style="margin:0"><p class="label"><span class="sq"></span>${S("framesL")}</p><p class="sub">${S("quadros")}</p></div>
       ${rows}
     </div>
+    ${btsHTML(p)}
     <div class="team">
       <div class="sec-head" style="margin:0" data-rv><p class="label"><span class="sq"></span>${S("equipe")}</p><p class="sub">${S("quemFez")}</p></div>
       <div class="team-grid">${teamHTML(p)}</div>
@@ -1498,6 +1522,7 @@ async function loadContent() {
       tipo: x.tipo || "", servicos: x.servicos || "", ficha: (x.ficha || []).filter(f => f && f.rotulo && f.valor), lede: x.resumo || "", desafio: x.desafio || "", solucao: x.solucao || "",
       creditos: (x.creditos || []).filter(c => c && c.nome),
       entregas: (x.entregas || []).filter(e => e && (e.pt || e.en)),
+      bastidores: x.bastidores && (x.bastidores.itens || []).length ? { texto: x.bastidores.texto, itens: x.bastidores.itens.filter(it => it && (it.video || it.foto)) } : null,
     }));
   }
   if (dp && Array.isArray(dp.depoimentos) && dp.depoimentos.length) TESTIMONIALS = dp.depoimentos.map(d => ({ q: d.texto || "", n: d.nome || "", r: d.cargo || "", f: d.foto || "" }));
