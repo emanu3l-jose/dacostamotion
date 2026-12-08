@@ -549,8 +549,10 @@ a.channel:hover .val { transform: translateX(6px); }
 /* ---------- rodada 5: case Juice, nova copy, header legível ---------- */
 .no-intro .loader { display: none; }
 .hero-title { gap: 22px; }
-.hero-h1 { font-size: clamp(34px, 5.4vw, 80px); line-height: 1.02; max-width: 15.5em; text-wrap: balance; }
+.hero-h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1.02; max-width: 15.5em; text-wrap: balance; }
 .hero-h1 .hl { display: block; }
+/* segunda linha: subtítulo, menor e mais leve, pra primeira mandar */
+.hero-h1 .hl.fade { font-size: .5em; line-height: 1.15; letter-spacing: -.03em; margin-top: .45em; }
 .hero-title .proof { font-size: 14px; line-height: 20px; color: var(--dim); max-width: 560px; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .7s both; }
 .is-loading .hero-title .proof { animation-play-state: paused; }
 @media (max-width: 700px) { .hero-title .proof { font-size: 13px; line-height: 18px; max-width: 320px; } }
