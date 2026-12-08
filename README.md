@@ -36,7 +36,6 @@ Dicas:
 - Vídeos em MP4 (H.264), de até uns 15 MB. Para o grid, uma prévia curta de 5 a 8 segundos sem som deixa o site mais rápido.
 - Logos em PNG transparente ou SVG. Use o campo de altura para equilibrar o tamanho entre os logos.
 - Fotos verticais (3:4).
-- O site abre com `?painel=1` no fim do endereço para testar vídeos só no seu navegador, sem publicar.
 
 ## Publicação
 

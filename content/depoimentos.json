@@ -2,23 +2,38 @@
   "depoimentos": [
     {
       "texto": {
+        "pt": "The best motion designer. Incredible, as always.",
+        "en": "The best motion designer. Incredible, as always."
+      },
+      "nome": {
+        "pt": "Alexandr Socoloff",
+        "en": "Alexandr Socoloff"
+      },
+      "cargo": {
+        "pt": "Produx Design",
+        "en": "Produx Design"
+      },
+      "foto": "media/av-produx.jpg"
+    },
+    {
+      "texto": {
         "pt": "Ele amassou nesse case, e o cliente curtiu muito. De todas as contratações do projeto, foi a única que não me deu dor de cabeça. Se eu tivesse três dele, estaria feliz demais.",
-        "en": "He crushed this case, and the client loved it. Of everyone we hired for the project, he was the only one who gave me zero headaches. If I had three of him, I'd be more than happy."
+        "en": "He crushed this case and the client loved it. Out of everyone we hired on the project, he was the only one who gave me zero headaches. If I had three of him, I’d be set."
       },
       "nome": {
         "pt": "Felipe Rufino",
         "en": "Felipe Rufino"
       },
       "cargo": {
-        "pt": "Direção criativa · Realure",
-        "en": "Creative direction · Realure"
+        "pt": "Diretor criativo · Realure",
+        "en": "Creative Director · Realure"
       },
       "foto": "media/eq-felipe.jpg"
     },
     {
       "texto": {
-        "pt": "Valeu, cara! Trabalho incrível, e foi ótimo trabalhar com você.",
-        "en": "Thank you dude! Incredible work and amazing to work with you."
+        "pt": "Thank you dude! Incredible work and amazing to work with you",
+        "en": "Thank you dude! Incredible work and amazing to work with you"
       },
       "nome": {
         "pt": "Stephen Jennings",
@@ -29,21 +44,6 @@
         "en": "Workflow Studio"
       },
       "foto": "media/eq-stephen.jpg"
-    },
-    {
-      "texto": {
-        "pt": "O melhor motion designer. Incrível, como sempre.",
-        "en": "Best motion designer. Amazing as always."
-      },
-      "nome": {
-        "pt": "Alexandr Socoloff",
-        "en": "Alexandr Socoloff"
-      },
-      "cargo": {
-        "pt": "Produx Design",
-        "en": "Produx Design"
-      },
-      "foto": "media/eq-produx.jpg"
     }
   ]
 }

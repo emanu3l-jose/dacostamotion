@@ -1,6 +1,155 @@
 {
   "projetos": [
     {
+      "nome": "MagicPath (Juice)",
+      "cliente": "MagicPath",
+      "duracao": "1:14",
+      "video": "media/juice.mp4",
+      "preview": "media/prev-juice.mp4",
+      "capa": "media/poster-juice.jpg",
+      "frames": [
+        {
+          "video": "media/jc-logo.mp4"
+        },
+        {
+          "video": "media/jc-1.mp4"
+        },
+        {
+          "video": "media/jc-2.mp4"
+        },
+        {
+          "video": "media/jc-3.mp4"
+        },
+        {
+          "video": "media/jc-4.mp4"
+        },
+        {
+          "video": "media/jc-5.mp4"
+        },
+        {
+          "video": "media/jc-6.mp4"
+        },
+        {
+          "video": "media/jc-7.mp4"
+        },
+        {
+          "video": "media/jc-8.mp4"
+        },
+        {
+          "video": "media/jc-9.mp4"
+        }
+      ],
+      "rodape_escuro": false,
+      "tipo": {
+        "pt": "Filme de lançamento · Motion de marca · 4M+ views em 48h",
+        "en": "Launch Film · Brand Motion · 4M+ views in 48h"
+      },
+      "servicos": {
+        "pt": "Motion design",
+        "en": "Motion design"
+      },
+      "ficha": [
+        {
+          "rotulo": {
+            "pt": "Cliente",
+            "en": "Client"
+          },
+          "valor": {
+            "pt": "MagicPath (Juice)",
+            "en": "MagicPath (Juice)"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Brand design",
+            "en": "Brand Design"
+          },
+          "valor": {
+            "pt": "Alexandr Socoloff",
+            "en": "Alexandr Socoloff"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Função",
+            "en": "Role"
+          },
+          "valor": {
+            "pt": "Motion design",
+            "en": "Motion Design"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Prazo",
+            "en": "Timeline"
+          },
+          "valor": {
+            "pt": "20 dias",
+            "en": "20 days"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Resultado",
+            "en": "Result"
+          },
+          "valor": {
+            "pt": "4M+ views em 48h",
+            "en": "4M+ views in 48h"
+          }
+        }
+      ],
+      "resumo": {
+        "pt": "Juice é a campanha de lançamento ousada da MagicPath, com design de Alexandr Socoloff. Fui chamado pra transformar o sistema de marca estático num filme de lançamento cheio de energia — entregue em 20 dias e passando de 4M+ views nas primeiras 48 horas.",
+        "en": "Juice is MagicPath’s bold launch campaign designed by Alexandr Socoloff. I was brought in to turn the static brand system into a high-energy launch film — completed in 20 days and crossing 4M+ views in its first 48 hours."
+      },
+      "desafio": {
+        "pt": "Traduzir uma identidade visual vibrante e cheia de detalhes (UI, ilustrações editoriais e tipografia expressiva) num filme de lançamento acelerado, sem perder clareza nem animar demais o design.",
+        "en": "Translate a vibrant, detail-heavy visual identity (UI, editorial illustrations, and expressive typography) into a fast-paced launch film without losing clarity or over-animating the design."
+      },
+      "solucao": {
+        "pt": "Construí um sistema de motion claro em torno da personalidade da marca — juntando interações de UI precisas, ritmo tipográfico forte e transições limpas entre os quadros, pra que cada segundo segurasse a atenção no X e no Instagram.",
+        "en": "Built a clear motion system around the brand’s core personality — pairing sharp UI interactions, bold typographic rhythm, and clean frame transitions so every second held attention across X and Instagram."
+      },
+      "entregas": [
+        {
+          "pt": "Direção de motion e ritmo",
+          "en": "Motion direction & pacing"
+        },
+        {
+          "pt": "UI e interações do produto em movimento",
+          "en": "UI & product interactions in motion"
+        },
+        {
+          "pt": "Animação das ilustrações editoriais e da tipografia",
+          "en": "Editorial illustration & typography animation"
+        },
+        {
+          "pt": "Masters de lançamento e cortes para redes sociais",
+          "en": "Launch masters & social cutdowns"
+        }
+      ],
+      "creditos": [
+        {
+          "funcao": {
+            "pt": "Motion design",
+            "en": "Motion design"
+          },
+          "nome": "Emanuel Costa · @dacostamotion",
+          "foto": "media/eq-emanuel.jpg"
+        },
+        {
+          "funcao": {
+            "pt": "Brand design · Produx Design",
+            "en": "Brand design · Produx Design"
+          },
+          "nome": "Alexandr Socoloff · @socoloff_alex",
+          "foto": "media/eq-produx.jpg"
+        }
+      ]
+    },
+    {
       "nome": "idea.ai",
       "cliente": "idea.ai",
       "duracao": "0:53",

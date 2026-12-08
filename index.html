@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("is-loading")</script>
+<script>(function(){var d=document.documentElement;d.classList.add("is-loading");try{if(sessionStorage.getItem("dcs-intro"))d.classList.add("no-intro")}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/">
 <title>DacostaStudio</title>
@@ -50,9 +50,9 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .marker { position: absolute; width: 6px; height: 6px; background: var(--ink); }
 
 /* ---------- header ---------- */
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(255,255,255,.96); transition: background .35s, color .35s; }
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); transition: background .35s, color .35s; }
 .site-header.overlay { position: fixed; left: 0; right: 0; }
-.site-header.dark { background: transparent; color: #fff; mix-blend-mode: difference; }
+.site-header.dark { background: rgba(17,17,17,.28); color: #fff; }
 .site-header .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
 .site-header .left { display: flex; align-items: center; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
 .site-header .left .brand { width: 240px; }
@@ -382,30 +382,6 @@ a.channel:hover .val { transform: translateX(6px); }
 .foot-bar { border-top: 1px solid #fff; display: flex; justify-content: space-between; gap: 12px; padding-block: 28px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; flex-wrap: wrap; }
 @media (max-width: 700px) { .foot-video { height: 560px; } .foot-video .ln, .foot-video .mk { display: none; } }
 
-/* ===================== painel de mídia ===================== */
-.fab { position: fixed; z-index: 60; right: env(safe-area-inset-right,0px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--ink); color: #fff; border: 1px solid rgba(255,255,255,.25); border-right: 0; border-radius: 8px 0 0 8px; padding: 16px 9px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; display: flex; gap: 8px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.18); transition: opacity .4s; }
-.fab i { width: 6px; height: 6px; background: #f0553a; border-radius: 50%; }
-body.player-idle .fab { opacity: 0; pointer-events: none; }
-.fab[hidden] { display: none; }
-.panel { position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; width: min(400px, 100%); background: var(--paper); color: var(--ink); border-left: 1px solid var(--hair); box-shadow: -20px 0 60px rgba(0,0,0,.12); display: flex; flex-direction: column; transform: translateX(105%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-.panel.open { transform: none; }
-.panel .ph { display: flex; justify-content: space-between; align-items: center; padding: calc(20px + env(safe-area-inset-top,0px)) 22px 16px; border-bottom: 1px solid var(--hair); }
-.panel .ph h2 { font-size: 20px; letter-spacing: -.02em; }
-.panel .ph button { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); }
-.panel .note { padding: 14px 22px; font-size: 13px; line-height: 19px; color: var(--dim); border-bottom: 1px solid var(--hair); }
-.panel .list { overflow-y: auto; flex: 1; padding-bottom: calc(24px + env(safe-area-inset-bottom,0px)); }
-.panel .grp { padding: 16px 22px 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
-.slot { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-bottom: 1px solid var(--hair); }
-.slot .sw { width: 48px; height: 32px; flex: none; overflow: hidden; background: var(--tint); }
-.slot .sw > * { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slot .info { flex: 1; min-width: 0; }
-.slot .nm { font-size: 14px; }
-.slot .st { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot .st.ok { color: #2e7d4f; }
-.slot label { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--ink); padding: 7px 10px; cursor: pointer; white-space: nowrap; }
-.slot label input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.slot label:focus-within { outline: 1.5px solid var(--ink); outline-offset: 2px; }
-.slot .rm { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee .track, .orbit, .foot-video .arc { animation: none; }
@@ -485,7 +461,6 @@ body.player-idle .fab { opacity: 0; pointer-events: none; }
   .stage .layer { object-fit: contain; object-position: center 30%; }
 }
 @media (max-width: 700px) {
-  .fab { display: none; }
   .ic-btn { width: 44px; height: 44px; }
 }
 @media (hover: none) { .stage .hint { display: none; } }
@@ -571,6 +546,26 @@ body.player-idle .fab { opacity: 0; pointer-events: none; }
   .hero-video > video.fit, .hero-video > canvas.fit { inset: auto; object-fit: cover; }
 }
 .photo-card .m, .quem-photo .m { background: #fff; mix-blend-mode: difference; z-index: 3; }
+/* ---------- rodada 5: case Juice, nova copy, header legível ---------- */
+.no-intro .loader { display: none; }
+.hero-title { gap: 22px; }
+.hero-h1 { font-size: clamp(34px, 5.4vw, 80px); line-height: 1.02; max-width: 15.5em; text-wrap: balance; }
+.hero-h1 .hl { display: block; }
+.hero-title .proof { font-size: 14px; line-height: 20px; color: var(--dim); max-width: 560px; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .7s both; }
+.is-loading .hero-title .proof { animation-play-state: paused; }
+@media (max-width: 700px) { .hero-title .proof { font-size: 13px; line-height: 18px; max-width: 320px; } }
+@media (prefers-reduced-motion: reduce) { .hero-title .proof { animation: none; } }
+.foot-sub { font-size: 16px; line-height: 24px; color: rgba(255,255,255,.72); max-width: 460px; text-align: center; margin-inline: auto; padding-inline: 20px; }
+.ficha.f5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 900px) { .ficha.f5 { grid-template-columns: repeat(2, 1fr); } }
+.channel.secondary { opacity: .7; }
+.step .d { min-height: 88px; }
+@media (max-width: 560px) { .step .d { min-height: 0; } }
+/* /trabalhos: topo sempre legível sobre vídeo claro */
+.stage .shade-top { height: 200px; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.25) 55%, rgba(0,0,0,0)); }
+.stage .topbar > a:first-child, .stage .nav-mid, .stage .lang { mix-blend-mode: normal; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.stage .pill { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(0,0,0,.18); }
+.stage .meta .open { text-decoration: none; }
 </style>
 
 <div class="loader" id="loader" aria-hidden="true">
@@ -584,84 +579,80 @@ body.player-idle .fab { opacity: 0; pointer-events: none; }
 <!-- formulário "fantasma" pro Netlify reconhecer o contato na publicação; o visível é desenhado pelo script -->
 <form name="contato" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
   <input type="hidden" name="form-name" value="contato">
-  <input type="hidden" name="subject"><input name="bot"><input name="nome"><input name="email"><input name="marca"><input name="tipo"><textarea name="mensagem"></textarea>
+  <input type="hidden" name="subject"><input name="bot"><input name="nome"><input name="email"><input name="marca"><input name="tipo"><input name="link"><textarea name="mensagem"></textarea>
 </form>
 <div id="app"></div>
-<button class="fab" id="fab" type="button" hidden><i></i>Painel de vídeos</button>
-<aside class="panel" id="panel" aria-label="Painel de vídeos">
-  <div class="ph"><h2>Painel de vídeos</h2><button type="button" id="panelClose">Fechar</button></div>
-  <p class="note">Escolhe teus arquivos pra ver como fica cada parte do site. Fica salvo só neste navegador, ninguém mais vê.</p>
-  <div class="list" id="panelList"></div>
-</aside>
 
 <script>
 /* =========== idioma (PT / EN) =========== */
-let L = "pt";
-try { const s = localStorage.getItem("dcs-lang"); if (s === "pt" || s === "en") L = s; else if (!/^pt/i.test(navigator.language || "pt")) L = "en"; } catch (e) { if (!/^pt/i.test(navigator.language || "pt")) L = "en"; }
-const tx = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[L] ?? v.pt) : v;
+/* EN é o padrão; PT só quando a pessoa escolhe no toggle (fica salvo) */
+let L = "en";
+try { const s = localStorage.getItem("dcs-lang"); if (s === "pt" || s === "en") L = s; } catch (e) {}
+const tx = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[L] ?? v.en ?? v.pt) : v;
 const STR = {
   nav: { inicio: { pt: "Início", en: "Home" }, trabalhos: { pt: "Trabalhos", en: "Work" }, sobre: { pt: "Sobre", en: "About" }, contato: { pt: "Contato", en: "Contact" } },
   brasil: { pt: "Brasil", en: "Brazil" },
-  heroLabel: { pt: "Emanuel Costa · Motion designer", en: "Emanuel Costa · Motion designer" },
-  /* palavras que trocam depois de "Motion for" */
-  rotWords: { pt: ["marcas", "produtos", "SaaS", "startups", "apps"], en: ["brands", "products", "SaaS", "startups", "apps"] },
+  heroLabel: { pt: "Emanuel Costa · Brand Motion Designer", en: "Emanuel Costa · Brand Motion Designer" },
+  heroProof: { pt: "4M+ views em lançamentos · Confiança de Produx Design, Workflow Studio e Oddside", en: "4M+ launch views · Trusted by Produx Design, Workflow Studio &amp; Oddside" },
   reelTl: { pt: "Vídeo de apresentação", en: "Demo reel" },
-  sobreL: { pt: "Sobre", en: "About" }, framesL: { pt: "Quadros", en: "Frames" }, sempre: { pt: "Sempre em movimento", en: "Always moving" },
+  sobreL: { pt: "Sobre", en: "About" }, framesL: { pt: "Quadros", en: "Film stills" }, sempre: { pt: "Sempre em movimento", en: "Brand Motion &amp; Launch Films" },
   equipe: { pt: "Equipe", en: "Team" }, quemFez: { pt: "Quem fez o projeto", en: "Who made it" }, oQueFiz: { pt: "O que eu fiz", en: "What I did" },
   som: { pt: "Som", en: "Sound" }, mudo: { pt: "Mudo", en: "Mute" }, telaCheia: { pt: "Tela cheia", en: "Fullscreen" },
-  aboutTxt: { pt: "Sua marca tem algo a dizer, e um logo parado não diz sozinho. Eu transformo identidade em filmes curtos que as pessoas <b>entendem em segundos e lembram depois.</b>",
-              en: "Your brand has something to say, and a still logo can't say it alone. I turn identity into short films people <b>get in seconds and remember afterwards.</b>" },
-  aboutTxt2: { pt: "Trabalho com estúdios de branding e times de produto, do storyboard ao corte final, incluindo o sound design. Você acompanha cada etapa e recebe o filme pronto pra publicar.",
-               en: "I work with branding studios and product teams, from storyboard to final cut, sound design included. You follow every step and get a film ready to publish." },
+  aboutTxt: { pt: "Você passou semanas aperfeiçoando a tipografia, o grid e a identidade da marca. <b>Eu garanto que ela se mova com a mesma precisão.</b>",
+              en: "You spent weeks perfecting the typography, grid, and brand identity. <b>I make sure it moves with the exact same precision.</b>" },
+  aboutTxt2: { pt: "Trabalho junto com brand designers, estúdios de design e times de SaaS para transformar identidades estáticas em filmes de lançamento e sistemas de motion — do ritmo visual e animação ao sound design sob medida, entrando também no storyboard e na estrutura quando o projeto precisa. Processo 100% async, zero dor de cabeça, entregue pronto pra publicar.",
+               en: "I partner with brand designers, design studios, and SaaS teams to turn static identities into launch films and motion systems — from visual pacing and animation to custom sound design, stepping in on storyboard &amp; structure when a project needs it. Async-first, zero hand-holding, delivered launch-ready." },
   maisSobre: { pt: "Mais sobre mim →", en: "More about me →" }, verMais: { pt: "Ver mais", en: "See more" }, fechar: { pt: "Fechar", en: "Close" },
-  trabalheiCom: { pt: "Trabalhei com", en: "Worked with" }, marcas: { pt: "Marcas e estúdios", en: "Brands and studios" },
+  trabalheiCom: { pt: "Quem confia", en: "Trusted by" }, logosSub: { pt: "Estúdios e Marcas", en: "Studios &amp; Brands" },
   selecionados: { pt: "Trabalhos selecionados", en: "Selected work" }, todos: { pt: "Todos os trabalhos →", en: "All work →" },
-  comoTrabalho: { pt: "Como eu trabalho", en: "How I work" }, doBrief: { pt: "Do brief à entrega", en: "From brief to delivery" },
+  comoTrabalho: { pt: "Como eu trabalho", en: "How I work" }, doBrief: { pt: "100% Async · Zero dor de cabeça", en: "Async-first · Zero headache" },
   depoimentos: { pt: "Depoimentos", en: "Testimonials" }, oQueDizem: { pt: "O que dizem os clientes", en: "What clients say" },
   depAnt: { pt: "Depoimento anterior", en: "Previous testimonial" }, depProx: { pt: "Próximo depoimento", en: "Next testimonial" }, dep: { pt: "Depoimento", en: "Testimonial" },
-  footLabel: { pt: "A vida não para. E você?", en: "Life doesn't stop. Do you?" },
-  footD1: { pt: "Movimente", en: "Move" }, footD2: { pt: "sua marca.", en: "your brand." },
-  entrar: { pt: "Entrar em contato", en: "Get in touch" }, verTrab: { pt: "Ver trabalhos", en: "See work" },
-  respondo: { pt: "Respondo em até 24h · Baseado no Brasil", en: "Reply within 24h · Based in Brazil" },
+  footLabel: { pt: "Agenda aberta · Resposta em 24h", en: "Booking projects · Replies in 24h" },
+  footD1: { pt: "Pronto pra lançar", en: "Ready to launch" }, footD2: { pt: "sua marca em movimento?", en: "your brand in motion?" },
+  footSub: { pt: "Mande seu Figma ou brand deck — vamos criar algo que as pessoas realmente parem pra assistir.", en: "Send your Figma or brand deck — let’s build something people actually stop to watch." },
+  entrar: { pt: "Iniciar um projeto", en: "Start a project" }, verTrab: { pt: "Ver trabalhos", en: "View work" },
+  respondo: { pt: "Processo async · Resposta em até 24h · Baseado no Brasil (UTC-3)", en: "Async-friendly · Replies within 24h · Based in Brazil (UTC-3)" },
   redes: { pt: "Redes", en: "Social" }, navegacao: { pt: "Navegação", en: "Navigation" }, contatoL: { pt: "Contato", en: "Contact" },
   topo: { pt: "Voltar ao topo ↑", en: "Back to top ↑" },
   /* sobre */
-  quemLabel: { pt: "José Emanuel Silva Costa · Motion designer", en: "José Emanuel Silva Costa · Motion designer" },
-  quemH: { pt: "Motion designer brasileiro. Faço filmes de marca, lançamentos de produto e manifestos.",
-           en: "Brazilian motion designer. I make brand films, product launches and manifestos." },
-  quemBio: { pt: "Meu caminho começou na fotografia e no design, ainda no ensino médio. Em 2021 encontrei o motion e não larguei mais. Hoje trabalho com brand motion: identidades em movimento, filmes de marca e lançamentos de produto. O que eu mais gosto é pegar uma marca que já existe e descobrir como ela se move, no ritmo, no som e nos detalhes que fazem alguém lembrar dela.",
-             en: "My path started with photography and design, back in high school. In 2021 I found motion and never let it go. Today I work in brand motion: moving identities, brand films and product launches. What I love most is taking a brand that already exists and discovering how it moves, in the rhythm, the sound and the details that make someone remember it." },
+  quemLabel: { pt: "Emanuel Costa · Brand Motion Designer", en: "Emanuel Costa · Brand Motion Designer" },
+  quemH: { pt: "Transformo identidades de marca em filmes de lançamento que ninguém pula no scroll.",
+           en: "I turn brand identities into launch films people don’t scroll past." },
+  quemBio: { pt: "Comecei na fotografia e no design gráfico antes de mergulhar de vez no motion, em 2021. Hoje trabalho direto com brand designers, estúdios de design e times de produto em sistemas de marca em movimento, filmes de lançamento e manifestos — incluindo um lançamento que passou de 4M+ views em 48 horas. Meu foco é simples: respeitar a identidade original, ser obsessivo com timing e som, e entregar um trabalho limpo sem complicar a sua vida.",
+             en: "Started in photography and graphic design before going all-in on motion in 2021. Today I work directly with brand designers, design studios, and product teams on brand-in-motion systems, launch films, and manifestos — including launch work that crossed 4M+ views in 48 hours. My focus is simple: respect the original identity, obsess over timing and sound, and deliver clean work without making your life harder." },
   oQueFaco: { pt: ["Animação de logo", "Identidade visual em movimento", "Filmes de marca e manifestos", "Lançamentos de SaaS e produtos", "Sound design"],
               en: ["Logo animation", "Motion identity", "Brand films and manifestos", "SaaS and product launches", "Sound design"] },
   whatIDo: { pt: "O que faço", en: "What I do" }, clients: { pt: "Clientes", en: "Clients" }, estudios: { pt: "Estúdios", en: "Studios" }, marcas: { pt: "Marcas", en: "Brands" }, tools: { pt: "Ferramentas", en: "Tools" },
-  principios: { pt: "Princípios", en: "Principles" }, guia: { pt: "O que guia cada animação", en: "What guides every animation" },
+  principios: { pt: "Princípios", en: "Principles" }, guia: { pt: "Como eu penso motion", en: "How I think about motion" },
   /* contato */
-  cH1: { pt: "Vamos colocar", en: "Let's put" }, cH2: { pt: "sua marca em movimento.", en: "your brand in motion." },
-  cSub: { pt: "Conta um pouco do projeto. Respondo em até 24h.", en: "Tell me a bit about the project. I reply within 24h." },
-  novo: { pt: "Novo projeto", en: "New project" }, leva: { pt: "Leva 2 minutos", en: "Takes 2 minutes" },
+  cH1: { pt: "Vamos colocar", en: "Let’s put" }, cH2: { pt: "sua marca em movimento.", en: "your brand in motion." },
+  cSub: { pt: "Não precisa de call pra começar. Envie seu brand deck ou ideia abaixo — respondo em até 24h com os próximos passos e orçamento.", en: "No call required to start. Share your brand deck or idea below — I’ll get back to you within 24h with next steps and a quote." },
+  novo: { pt: "Novo Projeto", en: "New Project" }, brief: { pt: "Briefing do projeto", en: "Project brief" }, leva: { pt: "Leva 2 minutos", en: "Takes 2 minutes" },
+  fLink: { pt: "Link do Figma / Brand Deck (opcional)", en: "Link to Figma / Brand Deck (optional)" }, fLinkPh: { pt: "figma.com/... ou link do Notion / Drive", en: "figma.com/... or Notion / Drive link" },
   fNome: { pt: "Seu nome", en: "Your name" }, fNomePh: { pt: "Como posso te chamar?", en: "What should I call you?" },
   fMail: { pt: "E-mail", en: "Email" }, fMailPh: { pt: "voce@empresa.com", en: "you@company.com" },
   fMarca: { pt: "Marca / empresa", en: "Brand / company" }, fMarcaPh: { pt: "Nome da marca", en: "Brand name" },
   fTipo: { pt: "Tipo de projeto", en: "Project type" },
-  tipos: { pt: ["Animação de logo", "Identidade em movimento", "Motion para redes sociais", "Vídeo explicativo", "Outro"], en: ["Logo animation", "Motion identity", "Social media motion", "Explainer video", "Other"] },
+  tipos: { pt: ["Filme de lançamento", "Marca em movimento", "Animação de logo", "Vídeo de produto / SaaS", "Outro"], en: ["Launch Film", "Brand in Motion", "Logo Animation", "Product / SaaS Video", "Other"] },
   msgObrig: { pt: "Conta a tua ideia na mensagem pra eu entender o projeto.", en: "Tell me your idea in the message so I can understand the project." },
   fMsg: { pt: "Mensagem", en: "Message" }, fMsgPh: { pt: "Conta a ideia, o prazo e onde o vídeo vai aparecer.", en: "Share the idea, the deadline and where the video will live." },
-  enviar: { pt: "Enviar mensagem", en: "Send message" }, ouEscreve: { pt: "Ou escreve direto pro e-mail ao lado.", en: "Or write straight to the email on the side." },
+  enviar: { pt: "Enviar briefing do projeto", en: "Send project brief" }, ouEscreve: { pt: "Ou escreve direto pro e-mail ao lado.", en: "Or write straight to the email on the side." },
   sendOk: { pt: "Mensagem enviada. Te respondo em breve!", en: "Message sent. I'll get back to you soon!" },
   sending: { pt: "Enviando…", en: "Sending…" },
   sendFail: { pt: "Não consegui enviar agora. Tenta de novo ou me chama por e-mail.", en: "Couldn't send right now. Try again or email me." },
   sendErr: { pt: "Preenche nome e um e-mail válido.", en: "Please fill in your name and a valid email." },
   canais: { pt: "Canais", en: "Channels" }, copiar: { pt: "Copiar", en: "Copy" }, copiado: { pt: "Copiado", en: "Copied" }, selecione: { pt: "Selecione o e-mail", en: "Select the email" },
-  abrir: { pt: "Abrir ↗", en: "Open ↗" }, base: { pt: "Base", en: "Based in" }, remoto: { pt: "Brasil · atendo remoto", en: "Brazil · working remotely" },
+  abrir: { pt: "Abrir ↗", en: "Open ↗" }, base: { pt: "Fuso", en: "Timezone" }, remoto: { pt: "Brasil (UTC-3) · Atendendo o mundo todo, foco async", en: "Brazil (UTC-3) · Working worldwide, async-first" },
   /* projeto */
   voltar: { pt: "← Todos os trabalhos", en: "← All work" }, cliente: { pt: "Cliente", en: "Client" }, servicos: { pt: "Serviços", en: "Services" },
   duracao: { pt: "Duração", en: "Length" }, formato: { pt: "Formato", en: "Format" }, oProjeto: { pt: "O projeto", en: "The project" },
-  desafio: { pt: "Desafio", en: "Challenge" }, solucao: { pt: "Solução", en: "Solution" }, quadros: { pt: "Cenas do filme", en: "Stills from the film" },
+  desafio: { pt: "Desafio", en: "Challenge" }, solucao: { pt: "Solução", en: "Solution" }, quadros: { pt: "Cenas do filme", en: "Frames from the film" },
   direcao: { pt: "Direção e animação", en: "Direction and animation" }, outros: { pt: "Outros projetos", en: "Other projects" }, verTodos: { pt: "Ver todos →", en: "See all →" },
   /* trabalhos */
   verProjeto: { pt: "Ver projeto", en: "View project" }, hint: { pt: "Para o mouse por 2 s e a interface some", en: "Stop the mouse for 2 s and the interface fades" },
   ativarSom: { pt: "Ativar som", en: "Turn sound on" }, silenciar: { pt: "Silenciar", en: "Mute" }, projAnt: { pt: "Projeto anterior", en: "Previous project" }, projProx: { pt: "Próximo projeto", en: "Next project" },
-  idioma: { pt: "Idioma", en: "Language" },
+  idioma: { pt: "Idioma", en: "Language" }, verProjetoDe: { pt: "Ver projeto", en: "View project" }, thumbsL: { pt: "Projetos", en: "Projects" },
 };
 const S = k => tx(STR[k]);
 
@@ -709,15 +700,15 @@ let PROJECTS = [
 let LOGOS = [["media/logo-workflow.png", "Workflow Studio"], ["media/logo-clevermove.png", "CleverMove"], ["media/logo-realure.png", "Realure"]];
 /* depoimentos: um de cada cliente (o painel pode substituir) */
 let TESTIMONIALS = [
-  { q: { pt: "Ele amassou nesse case, e o cliente curtiu muito. De todas as contratações do projeto, foi a única que não me deu dor de cabeça. Se eu tivesse três dele, estaria feliz demais.", en: "He crushed this case, and the client loved it. Of everyone we hired for the project, he was the only one who gave me zero headaches. If I had three of him, I'd be more than happy." }, n: "Felipe Rufino", f: "media/eq-felipe.jpg", r: { pt: "Direção criativa · Realure", en: "Creative direction · Realure" } },
-  { q: { pt: "Valeu, cara! Trabalho incrível, e foi ótimo trabalhar com você.", en: "Thank you dude! Incredible work and amazing to work with you." }, n: "Stephen Jennings", f: "media/eq-stephen.jpg", r: "Workflow Studio" },
-  { q: { pt: "O melhor motion designer. Incrível, como sempre.", en: "Best motion designer. Amazing as always." }, n: "Alexandr Socoloff", f: "media/eq-produx.jpg", r: "Produx Design" },
+  { q: "The best motion designer. Incredible, as always.", n: "Alexandr Socoloff", f: "media/av-produx.jpg", r: "Produx Design" },
+  { q: { pt: "Ele amassou nesse case, e o cliente curtiu muito. De todas as contratações do projeto, foi a única que não me deu dor de cabeça. Se eu tivesse três dele, estaria feliz demais.", en: "He crushed this case and the client loved it. Out of everyone we hired on the project, he was the only one who gave me zero headaches. If I had three of him, I’d be set." }, n: "Felipe Rufino", f: "media/eq-felipe.jpg", r: { pt: "Diretor criativo · Realure", en: "Creative Director · Realure" } },
+  { q: "Thank you dude! Incredible work and amazing to work with you", n: "Stephen Jennings", f: "media/eq-stephen.jpg", r: "Workflow Studio" },
 ];
 const STEPS = [
-  ["01", "Briefing", { pt: "Uma conversa para entender a marca, o objetivo e onde a peça vai viver.", en: "A conversation to understand the brand, the goal and where the piece will live." }],
-  ["02", "Storyboard", { pt: "Roteiro, quadros de estilo e storyboard, aprovados antes de animar.", en: "Script, style frames and storyboard, signed off before animating." }],
-  [{ pt: "03", en: "03" }, { pt: "Animação", en: "Animation" }, { pt: "O movimento ganha ritmo e peso, com prévias a cada etapa.", en: "Motion gains rhythm and weight, with previews at every step." }],
-  ["04", { pt: "Entrega", en: "Delivery" }, { pt: "Arquivos finais em todos os formatos, prontos para publicar.", en: "Final files in every format, ready to publish." }],
+  ["01", { pt: "Briefing Async", en: "Async Brief" }, { pt: "Pule as calls longas de alinhamento. Mande seu Figma, apresentação da marca e objetivo — respondo em até 24h com escopo, prazo e direção.", en: "Skip the long discovery calls. Send your Figma, brand deck, and launch goal — I’ll reply within 24h with scope, timeline, and motion direction." }],
+  ["02", { pt: "Direção &amp; Storyboard", en: "Direction &amp; Storyboard" }, { pt: "Alinhamos ritmo, styleframes e fluxo visual antes de animar — seja partindo do seu roteiro/deck ou construindo o storyboard juntos.", en: "We align on pacing, styleframes, and visual flow before animating — whether working from your script/deck or shaping the storyboard together." }],
+  ["03", { pt: "Motion &amp; Som", en: "Motion &amp; Sound" }, { pt: "Prévias limpas a cada etapa, acompanhadas de sound design sob medida para carregar o ritmo.", en: "Clean animation previews at every milestone, paired with custom sound design built to carry the rhythm." }],
+  ["04", { pt: "Arquivos Prontos", en: "Launch-Ready Files" }, { pt: "Arquivos finais em todas as proporções — prontos para X, Instagram e página de lançamento.", en: "Final masters exported in every aspect ratio you need — ready for X, Instagram, and your launch page." }],
 ];
 
 const ICON_MUTED = '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>';
@@ -734,69 +725,15 @@ const REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)
 /* vídeo padrão: sempre mudo, em loop, tocando sozinho */
 /* no celular usa versões mais leves (720p) dos vídeos principais */
 const SMALL = Math.min(innerWidth, (screen && screen.width) || innerWidth) < 900;
-const HD = src => SMALL ? src.replace(/^media\/(reel|clevermove|realure|idea|fonzi|capa)\.mp4$/, "media/$1-720.mp4") : src;
+const HD = src => SMALL ? src.replace(/^media\/(reel|clevermove|realure|idea|fonzi|juice|capa)\.mp4$/, "media/$1-720.mp4") : src;
 const V = (src, o = {}) => `<video src="${HD(src)}" muted webkit-playsinline ${o.poster ? `poster="${o.poster}"` : ""} autoplay muted loop playsinline preload="${o.preload || "metadata"}" ${o.id ? `id="${o.id}"` : ""}></video>`;
 
-/* =========== mídia do painel (IndexedDB, só neste navegador) =========== */
-const MEDIA = {};
-let SLOTS = [
-  { grp: "Início", key: "reel", nome: "Vídeo de abertura", accept: "video/*" },
-  { grp: "Início", key: "foto", nome: "Tua foto (About e Sobre)", accept: "image/*" },
-  { grp: "Início", key: "logos", nome: "Logos dos clientes", accept: "image/*", multi: true },
-  { grp: "Início", key: "rodape", nome: "Vídeo de fundo do rodapé", accept: "video/*" },
-  ...PROJECTS.map(p => ({ grp: "Projetos", key: "p" + p.id, nome: `${pad(p.id)} · ${p.nome}`, accept: "video/*,image/*" })),
-];
-const DB = {
-  db: null,
-  open() {
-    return new Promise(res => {
-      try {
-        const r = indexedDB.open("dcs-media", 1);
-        r.onupgradeneeded = () => r.result.createObjectStore("m");
-        r.onsuccess = () => { DB.db = r.result; res(true); };
-        r.onerror = () => res(false);
-      } catch (e) { res(false); }
-    });
-  },
-  tx(mode) { return DB.db.transaction("m", mode).objectStore("m"); },
-  all() {
-    return new Promise(res => {
-      if (!DB.db) return res({});
-      try {
-        const out = {}; const st = DB.tx("readonly"); const c = st.openCursor();
-        c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else res(out); };
-        c.onerror = () => res(out);
-      } catch (e) { res({}); }
-    });
-  },
-  put(k, v) { return new Promise(res => { try { const r = DB.tx("readwrite").put(v, k); r.onsuccess = () => res(true); r.onerror = () => res(false); } catch (e) { res(false); } }); },
-  del(k) { return new Promise(res => { try { const r = DB.tx("readwrite").delete(k); r.onsuccess = () => res(true); r.onerror = () => res(false); } catch (e) { res(false); } }); },
-};
-function toMedia(v) {
-  const one = x => ({ url: URL.createObjectURL(x.blob), type: x.type, name: x.name });
-  return Array.isArray(v) ? v.map(one) : one(v);
-}
-async function loadMedia() {
-  Object.values(MEDIA).forEach(m => (Array.isArray(m) ? m : [m]).forEach(x => { try { URL.revokeObjectURL(x.url); } catch (e) {} }));
-  Object.keys(MEDIA).forEach(k => delete MEDIA[k]);
-  const all = await DB.all();
-  Object.entries(all).forEach(([k, v]) => { try { MEDIA[k] = toMedia(v); } catch (e) {} });
-}
-/* mídia de um espaço: o que foi escolhido no painel, senão o arquivo real do site */
-function mediaHTML(key, fallback, opts = {}) {
-  const m = MEDIA[key];
-  if (m && !Array.isArray(m)) {
-    if (m.type.startsWith("video")) return V(m.url, opts);
-    return `<img src="${m.url}" alt="">`;
-  }
-  return fallback;
-}
-const coverHTML = p => mediaHTML("p" + p.id, V(p.preview, { poster: p.poster }));
-const projVideo = p => { const m = MEDIA["p" + p.id]; return m ? m : { url: HD(p.video), type: "video/mp4" }; };
-const fotoURL = () => MEDIA.foto ? MEDIA.foto.url : PHOTO_LIST[0];
+/* mídia: sempre os arquivos reais do site */
+const coverHTML = p => V(p.preview, { poster: p.poster });
+const projVideo = p => ({ url: HD(p.video), type: "video/mp4" });
 /* fotos do bloco: trocam sozinhas, cada uma subindo pela máscara */
 let PHOTO_LIST = ["media/emanuel.jpg", "media/foto-estudio.jpg", "media/foto-silhueta.jpg"];
-const PHOTOS = () => MEDIA.foto ? [MEDIA.foto.url, ...PHOTO_LIST.slice(1)] : PHOTO_LIST;
+const PHOTOS = () => PHOTO_LIST;
 const photoStack = () => `<div class="pstack">${PHOTOS().map((src, i) => `<img src="${src}" alt="Emanuel Costa" class="${i ? "" : "on"}" decoding="async" ${i ? "" : 'fetchpriority="high"'}>`).join("")}</div>`;
 const preloadPhotos = () => PHOTOS().forEach(src => { const im = new Image(); im.decoding = "async"; im.src = src; });
 function setupPhotoCycle() {
@@ -844,19 +781,20 @@ function headerHTML(active, extra = "") {
 function footerHTML() {
   return `<footer class="foot">
     <div class="foot-video">
-      ${MEDIA.rodape ? mediaHTML("rodape", "").replace("<video ", '<video class="on" ') : PROJECTS.map((p, i) => `<video class="${i ? "" : "on"}" src="${p.preview}" poster="${p.poster}" muted loop playsinline webkit-playsinline autoplay preload="auto" data-brand="${esc(p.nome)}" ${p.dark ? "data-dark" : ""}></video>`).join("")}
+      ${PROJECTS.map((p, i) => `<video class="${i ? "" : "on"}" src="${p.preview}" poster="${p.poster}" muted loop playsinline webkit-playsinline autoplay preload="auto" data-brand="${esc(p.nome)}" ${p.dark ? "data-dark" : ""}></video>`).join("")}
       <span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="arc d"></span>
       <span class="ln t"></span><span class="ln b"></span>
       <span class="mk" style="left:calc(50% - 483px);top:117px"></span><span class="mk" style="left:calc(50% + 477px);top:117px"></span>
       <span class="mk" style="left:calc(50% - 483px);top:557px"></span><span class="mk" style="left:calc(50% + 477px);top:557px"></span>
-      <span class="tag l"><i></i>DacostaStudio</span><span class="tag r" id="footBrand">${MEDIA.rodape ? "" : esc(PROJECTS[0].nome)}</span>
+      <span class="tag l"><i></i>DacostaStudio</span><span class="tag r" id="footBrand">${esc(PROJECTS[0].nome)}</span>
       <p class="label"><span class="sq"></span>${S("footLabel")}</p>
       ${casc([S("footD1"), S("footD2")])}
+      <p class="foot-sub">${S("footSub")}</p>
       <div class="acts"><a class="b1" href="/contato">${S("entrar")}</a><a class="b2" href="/trabalhos">${S("verTrab")}</a></div>
     </div>
     <div class="wrap foot-cols">
       <div class="col main"><span class="fl">${S("contatoL")}</span><a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><span class="item" style="font-size:15px">${S("respondo")}</span></div>
-      <div class="col"><span class="fl">${S("redes")}</span><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="${LINKS.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${LINKS.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+      <div class="col"><span class="fl">${S("redes")}</span><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="${LINKS.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>${L === "pt" ? `<a href="${LINKS.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ""}</div>
       <div class="col"><span class="fl">${S("navegacao")}</span>${["inicio", "trabalhos", "sobre", "contato"].map(k => `<a href="${k === "inicio" ? "/" : "/" + k}">${tx(STR.nav[k])}</a>`).join("")}</div>
     </div>
     <div class="wrap foot-bar"><span>© 2026 DacostaStudio</span><span>${S("sempre")}</span><button type="button" data-top>${S("topo")}</button></div>
@@ -866,33 +804,32 @@ function footerHTML() {
 /* =========== títulos =========== */
 /* capa: trechos de 4 s de cada projeto, nesta ordem */
 const CAPA_CUTS = ["idea.ai", "Realure", "Fonzi", "CleverMove", "Workflow Studio"];
-const HERO_LINES = { pt: [["Motion", "para", "marcas"], ["Sempre", "em", "movimento"]], en: [["Motion", "for", "brands"], ["Always", "moving"]] };
+const HERO_LINES = { pt: [["Motion", "que", "respeita", "a", "marca."], ["Filmes", "de", "lançamento", "para", "estúdios", "e", "startups."]],
+                     en: [["Motion", "that", "respects", "the", "brand."], ["Launch", "films", "for", "studios", "&amp;", "startups."]] };
 function heroWords() {
   let k = 0;
-  const word = (w, li, wi) => !li && wi === 2 ? `<span class="rot" id="rot"><span class="rot-w">${w}</span></span>` : w;
-  return tx(HERO_LINES).map((ws, li) => `<span class="${li ? "fade" : ""}">${ws.map((w, wi) => `<span class="w"><span style="--i:${k++}">${word(w, li, wi)}</span></span>`).join(" ")}</span>`).join("<br>");
+  return tx(HERO_LINES).map((ws, li) => `<span class="hl${li ? " fade" : ""}">${ws.map(w => `<span class="w"><span style="--i:${k++}">${w}</span></span>`).join(" ")}</span>`).join("");
 }
 /* título em cascata: cada linha sobe quando aparece na tela */
 const casc = (lines, cls = "display", tag = "p", style = "") => `<${tag} class="${cls} casc" ${style ? `style="${style}"` : ""}>${lines.map((l, i) => `<span class="cz${i ? " fade" : ""}"><span style="--i:${i}">${l}</span></span>`).join("")}</${tag}>`;
 
 /* =========== INÍCIO =========== */
 function inicioHTML() {
-  const logos = Array.isArray(MEDIA.logos) && MEDIA.logos.length
-    ? MEDIA.logos.map(l => `<div class="lg"><img src="${l.url}" alt=""></div>`)
-    : LOGOS.map(([src, nm, h]) => `<div class="lg"><img class="fix" src="${src}" alt="${esc(nm)}"></div>`);
+  const logos = LOGOS.map(([src, nm, h]) => `<div class="lg"><img class="fix" src="${src}" alt="${esc(nm)}"></div>`);
   let row = []; while (row.length < 10) row = row.concat(logos);
   const set = `<div class="set">${row.join("")}</div>`;
-  const reelName = MEDIA.reel ? MEDIA.reel.name : /capa/.test(GERAL.video_abertura) ? CAPA_CUTS[0] : "Workflow Studio";
+  const reelName = /capa/.test(GERAL.video_abertura) ? CAPA_CUTS[0] : "Workflow Studio";
   return `${headerHTML("inicio", "overlay")}
   <main>
     <section class="hero-scroll" id="heroScroll">
       <div class="hero-sticky">
         <div class="hero-title" id="heroTitle">
           <p class="label"><span class="dia"></span>${S("heroLabel")}</p>
-          <h1 class="display">${heroWords()}</h1>
+          <h1 class="display hero-h1">${heroWords()}</h1>
+          <p class="proof">${S("heroProof")}</p>
         </div>
         <div class="hero-video" id="heroVideo">
-          ${mediaHTML("reel", V(GERAL.video_abertura, { id: "reelVideo", poster: GERAL.capa_abertura, preload: "auto" }), { id: "reelVideo" })}
+          ${V(GERAL.video_abertura, { id: "reelVideo", poster: GERAL.capa_abertura, preload: "auto" })}
           <div class="hero-chrome">
             <p class="tl"><span class="dia"></span>${S("reelTl")}</p>
             <p class="tr" id="reelName">${esc(reelName)}</p>
@@ -921,7 +858,7 @@ function inicioHTML() {
     </section>
 
     <section class="wrap" style="padding-bottom:110px">
-      <div class="sec-head" data-rv><p class="label"><span class="sq"></span>${S("trabalheiCom")}</p><p class="sub">${S("marcas")}</p></div>
+      <div class="sec-head" data-rv><p class="label"><span class="sq"></span>${S("trabalheiCom")}</p><p class="sub">${S("logosSub")}</p></div>
       <div class="marquee" data-rv>
         <div class="track">${set}${set}</div>
       </div>
@@ -932,7 +869,7 @@ function inicioHTML() {
       <div class="work-grid">
         ${PROJECTS.map((p, i) => `<a class="work-card" href="/projeto-${p.id}" data-rv="scale" style="transition-delay:${(i % 3) * 90}ms">
           <div class="work-cover">${coverHTML(p)}</div>
-          <div class="cap"><span>${pad(p.id)} / ${esc(p.nome)}</span><span class="l2"><span><span>${esc(p.cliente)}</span><span>${esc(tx(p.tipo))}</span></span><span>${p.duracao}</span></span></div>
+          <div class="cap"><span>${pad(p.id)} / ${esc(p.nome)}</span><span class="l2"><span>${p.nome.includes(p.cliente) ? "" : `<span>${esc(p.cliente)}</span>`}<span>${esc(tx(p.tipo))}</span></span><span>${p.duracao}</span></span></div>
         </a>`).join("")}
       </div>
     </section>
@@ -968,7 +905,7 @@ function inicioHTML() {
 /* =========== SOBRE =========== */
 /* estúdios que me contratam; marcas que animei através deles */
 const ESTUDIOS = ["Workflow Studio", "Produx Design", "Oddside"];
-const MARCAS = ["idea.ai", "Realure", "Fonzi", "CleverMove"];
+const MARCAS = ["MagicPath (Juice)", "idea.ai", "Realure", "Fonzi", "CleverMove"];
 const CLIENTS = [...ESTUDIOS, ...MARCAS];
 function openClients() {
   const ov = document.createElement("div"); ov.className = "cli-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
@@ -984,10 +921,10 @@ function openClients() {
 function sobreHTML() {
   /* princípios */
   const pr = [
-    ["01", { pt: "Conceito", en: "Concept" }, { pt: "O conceito nasce antes do primeiro movimento. Motion sem planejamento não ganha voz.", en: "The concept is born before the first movement. Motion without a plan never finds its voice." }],
-    ["02", { pt: "Ofício", en: "Craft" }, { pt: "O detalhe que ninguém percebe é o que faz todo mundo sentir.", en: "The detail no one notices is what makes everyone feel it." }],
-    ["03", { pt: "Valor", en: "Value" }, { pt: "Uma marca parada é vista. Uma marca em movimento é lembrada.", en: "A still brand gets seen. A brand in motion gets remembered." }],
-    ["04", { pt: "Emoção", en: `<span class="dim">E</span>motion` }, { pt: "Motion é a distância entre ver uma marca e sentir uma marca.", en: "Motion is the distance between seeing a brand and feeling it." }],
+    ["01", { pt: "Marca primeiro, efeitos depois", en: "Brand first, effects second" }, { pt: "O motion existe pra amplificar a identidade que você construiu — nunca pra enterrar ela embaixo de efeitos da moda.", en: "Motion should amplify the identity you built — never bury it under trendy effects." }],
+    ["02", { pt: "Estrutura antes de keyframes", en: "Structure before keyframes" }, { pt: "Motion forte começa em ritmo claro e frames sólidos. Seja com a narrativa vindo do seu time ou moldada junto comigo, tem que funcionar visualmente antes de se mover.", en: "Great motion starts with clear pacing and strong frames. Whether the narrative comes from your team or we shape it together, it has to work visually before it moves." }],
+    ["03", { pt: "Som é metade do ritmo", en: "Sound is half the rhythm" }, { pt: "Sound design sob medida e timing transformam um visual limpo em algo que as pessoas sentem nos primeiros 3 segundos.", en: "Custom SFX and timing turn clean visuals into something people feel in the first 3 seconds." }],
+    ["04", { pt: "Feito pra estúdios ocupados", en: "Built for busy studios" }, { pt: "Atualizações claras por texto/vídeo, prazos enxutos e zero microgerenciamento do brief ao arquivo final.", en: "Clear async updates, tight turnarounds, and zero micromanagement from brief to final export." }],
   ];
   return `${headerHTML("sobre")}
   <main>
@@ -1023,20 +960,21 @@ function contatoHTML() {
   <main>
     <section class="c-hero">
       <span class="arc l"></span><span class="arc r"></span>
-      <p class="label"><span class="sq"></span>${S("contatoL")}</p>
+      <p class="label"><span class="sq"></span>${S("novo")}</p>
       ${casc([S("cH1"), S("cH2")], "display", "h1")}
       <p class="sub16">${S("cSub")}</p>
     </section>
     <section class="wrap c-grid">
       <form class="form" id="cForm" novalidate>
         <input name="bot" id="fBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="head"><p class="label"><span class="sq"></span>${S("novo")}</p><p class="label dim">${S("leva")}</p></div>
+        <div class="head"><p class="label"><span class="sq"></span>${S("brief")}</p><p class="label dim">${S("leva")}</p></div>
         <div class="row2">
           <label class="field" for="fNome"><span class="fl">${S("fNome")}</span><input id="fNome" placeholder="${S("fNomePh")}"></label>
           <label class="field" for="fMail"><span class="fl">${S("fMail")}</span><input id="fMail" type="email" placeholder="${S("fMailPh")}"></label>
         </div>
         <label class="field" for="fMarca"><span class="fl">${S("fMarca")}</span><input id="fMarca" placeholder="${S("fMarcaPh")}"></label>
-        <div class="field"><span class="fl">${S("fTipo")}</span><div class="chips" data-chips>${S("tipos").map((c, i) => `<button type="button" class="chip${i === 1 ? " on" : ""}">${c}</button>`).join("")}</div></div>
+        <div class="field"><span class="fl">${S("fTipo")}</span><div class="chips" data-chips>${S("tipos").map((c, i) => `<button type="button" class="chip${i === 0 ? " on" : ""}">${c}</button>`).join("")}</div></div>
+        <label class="field" for="fLink"><span class="fl">${S("fLink")}</span><input id="fLink" type="text" inputmode="url" autocomplete="url" placeholder="${S("fLinkPh")}"></label>
         <label class="field" for="fMsg"><span class="fl">${S("fMsg")}</span><textarea id="fMsg" placeholder="${S("fMsgPh")}"></textarea></label>
         <div class="send"><button class="send-btn" type="submit">${S("enviar")} <span>→</span></button><span class="dim" style="font-size:15px" id="sendNote">${S("ouEscreve")}</span></div>
       </form>
@@ -1044,10 +982,10 @@ function contatoHTML() {
         <p class="label"><span class="sq"></span>${S("canais")}</p>
         <div style="height:24px"></div>
         <div class="channel"><div class="top"><span>${S("fMail")}</span><b><button type="button" id="copyMail">${S("copiar")}</button></b></div><a class="val" href="mailto:${LINKS.email}">${LINKS.email}</a></div>
-        <a class="channel" href="${LINKS.whatsapp}" target="_blank" rel="noopener"><div class="top"><span>WhatsApp</span><b>${S("abrir")}</b></div><div class="val">+55 (88) 99365-4850</div></a>
         <a class="channel" href="${LINKS.instagram}" target="_blank" rel="noopener"><div class="top"><span>Instagram</span><b>${S("abrir")}</b></div><div class="val">@dacostamotion</div></a>
         <a class="channel" href="${LINKS.behance}" target="_blank" rel="noopener"><div class="top"><span>Behance</span><b>${S("abrir")}</b></div><div class="val">behance.net/dacostamotion</div></a>
         <a class="channel" href="${LINKS.linkedin}" target="_blank" rel="noopener"><div class="top"><span>LinkedIn</span><b>${S("abrir")}</b></div><div class="val">in/dacostamotion</div></a>
+        ${L === "pt" ? `<a class="channel secondary" href="${LINKS.whatsapp}" target="_blank" rel="noopener"><div class="top"><span>WhatsApp</span><b>${S("abrir")}</b></div><div class="val">+55 (88) 99365-4850</div></a>` : ""}
         <div class="channel"><div class="top"><span>${S("base")}</span><b class="js-clock">${brTime()}</b></div><div class="val">${S("remoto")}</div></div>
       </div>
     </section>
@@ -1090,11 +1028,12 @@ function projetoHTML(id) {
   return `${headerHTML("trabalhos")}
   <main class="wrap">
     <div class="p-top"><a href="/trabalhos">${S("voltar")}</a><span>${pad(i + 1)} / ${pad(PROJECTS.length)}</span></div>
-    <p class="label" style="margin-top:40px"><span class="sq"></span>${esc(p.cliente)} · ${esc(tx(p.tipo))}</p>
+    <p class="label" style="margin-top:40px"><span class="sq"></span>${p.nome.includes(p.cliente) ? "" : esc(p.cliente) + " · "}${esc(tx(p.tipo))}</p>
     ${casc([esc(p.nome)], "display", "h1", "margin-top:20px")}
-    <div class="ficha">
+    <div class="ficha${(p.ficha || []).length > 4 ? " f5" : ""}">
+      ${(p.ficha || []).length ? p.ficha.map(f => `<div><span class="fl">${esc(tx(f.rotulo))}</span>${esc(tx(f.valor))}</div>`).join("") : `
       <div><span class="fl">${S("cliente")}</span>${esc(p.cliente)}</div><div><span class="fl">${S("servicos")}</span>${esc(tx(p.servicos))}</div>
-      <div><span class="fl">${S("duracao")}</span>${p.duracao}</div><div><span class="fl">${S("formato")}</span>1920 × 1080 · 16:9</div>
+      <div><span class="fl">${S("duracao")}</span>${p.duracao}</div><div><span class="fl">${S("formato")}</span>1920 × 1080 · 16:9</div>`}
     </div>
     <div class="p-video">
       ${main}
@@ -1121,7 +1060,7 @@ function projetoHTML(id) {
       <div class="grid5">
         ${outros.map((o, k) => `<a class="card" href="/projeto-${o.id}" data-rv style="transition-delay:${k * 70}ms">
           <div class="cover">${coverHTML(o)}</div>
-          <div class="lg"><span class="n">${pad(o.id)}</span><div><div class="nm">${esc(o.nome)}</div><div class="cl">${esc(o.cliente)} · ${esc(tx(o.tipo))}</div></div></div>
+          <div class="lg"><span class="n">${pad(o.id)}</span><div><div class="nm">${esc(o.nome)}</div><div class="cl">${o.nome.includes(o.cliente) ? "" : esc(o.cliente) + " · "}${esc(tx(o.tipo))}</div></div></div>
         </a>`).join("")}
       </div>
     </div>
@@ -1132,10 +1071,10 @@ function projetoHTML(id) {
 /* =========== TRABALHOS (tela cheia) =========== */
 let plIndex = 0;
 function trabalhosHTML() {
-  return `<div class="stage" id="stage">
+  return `<div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="${tx(STR.nav.trabalhos)}">
     ${PROJECTS.map((p, i) => { const m = projVideo(p); return m.type.startsWith("video")
-      ? `<video class="layer pl-l" data-i="${i}" src="${m.url}" poster="${p.poster}" playsinline webkit-playsinline muted preload="${SMALL && i !== plIndex ? "metadata" : "auto"}"></video>`
-      : `<img class="layer pl-l" data-i="${i}" src="${m.url}" alt="">`; }).join("")}
+      ? `<video class="layer pl-l" data-i="${i}" aria-hidden="true" tabindex="-1" src="${m.url}" poster="${p.poster}" playsinline webkit-playsinline muted preload="${SMALL && i !== plIndex ? "metadata" : "auto"}"></video>`
+      : `<img class="layer pl-l" data-i="${i}" aria-hidden="true" src="${m.url}" alt="">`; }).join("")}
     <div class="ui">
       <div class="shade-top"></div><div class="shade-bot"></div>
       <div class="topbar">
@@ -1144,15 +1083,15 @@ function trabalhosHTML() {
         <div class="tb-right">${langHTML()}<a class="pill" href="/contato">${tx(STR.nav.contato)} ↗</a></div>
       </div>
       <div class="bottombar">
-        <div class="meta">
+        <div class="meta" id="plMeta" role="group" aria-roledescription="slide" aria-live="polite" aria-atomic="true">
           <p class="kicker" id="plKicker"></p>
           <h1 id="plTitle"></h1>
           <p class="svc" id="plSvc"></p>
-          <button type="button" class="open" id="plOpen">${S("verProjeto")} <span>→</span></button>
+          <a class="open" id="plOpen" href="/projeto-${PROJECTS[plIndex] ? PROJECTS[plIndex].id : 1}">${S("verProjeto")} <span aria-hidden="true">→</span></a>
         </div>
         <div class="thumbs">
-          <div class="thumbrow" id="plThumbs">${PROJECTS.map((p, i) => `<button type="button" class="thumb" data-i="${i}" aria-label="${esc(p.nome)}"><img src="${p.poster}" alt=""></button>`).join("")}</div>
-          <span class="count" id="plCount"></span>
+          <div class="thumbrow" id="plThumbs" role="group" aria-label="${S("thumbsL")}">${PROJECTS.map((p, i) => `<button type="button" class="thumb" data-i="${i}" aria-label="${pad(i + 1)} · ${esc(p.nome)}"><img src="${p.poster}" alt=""></button>`).join("")}</div>
+          <span class="count" id="plCount" aria-hidden="true"></span>
         </div>
         <div class="ctrls">
           <button type="button" class="ctrl" id="plMute" aria-label="${S("ativarSom")}"><svg viewBox="0 0 24 24" id="plMuteIc"></svg></button>
@@ -1230,8 +1169,9 @@ function scrollFx() {
       hv.style.setProperty("--r", lerp(6, 0, e) + "px");
     }
     ht.style.transform = `translateY(${-e * 40}px)`;
-    const ws = $$(".display .w > span", ht), lb = $(".label", ht);
+    const ws = $$(".display .w > span", ht), lb = $(".label", ht), pf = $(".proof", ht);
     if (lb) lb.style.opacity = String(clamp(1 - e * 4));
+    if (pf) pf.style.opacity = String(clamp(1 - e * 4));
     ws.forEach((w, k) => {
       const q = clamp(e * 2.2 - k * .16);
       if (q > 0) { w.style.animation = "none"; w.style.transform = `translateY(${-q * 105}%)`; }
@@ -1283,7 +1223,6 @@ function route(keepScroll) {
     });
     setupFootCycle();
     setupPhotoCycle();
-    setupRotator();
     if (h === "contato") afterContato();
     if ($("#cliMore")) $("#cliMore").addEventListener("click", openClients);
     if (h.startsWith("projeto-")) afterProjeto();
@@ -1347,7 +1286,7 @@ function afterInicio() {
   function tick() {
     if (!document.body.contains($("#reelBar"))) return;
     if (v && v.duration) $("#reelBar").style.width = (v.currentTime / v.duration * 100) + "%";
-    if (v && !MEDIA.reel && /capa/.test(v.currentSrc || v.src)) {
+    if (v && /capa/.test(v.currentSrc || v.src)) {
       const nm = CAPA_CUTS[Math.min(CAPA_CUTS.length - 1, Math.floor((v.currentTime + .2) / 3.6))], el = $("#reelName");
       if (el && el.textContent !== nm) el.textContent = nm;
     }
@@ -1366,6 +1305,7 @@ function afterInicio() {
     try { await (el.requestFullscreen ? el.requestFullscreen() : el.webkitEnterFullscreen()); } catch (e) {}
   });
   /* depoimentos: passam sozinhos a cada 6 s, param com o mouse em cima */
+  TESTIMONIALS.forEach(d => { if (d.f) { const im = new Image(); im.src = d.f; } });
   const box = $("#testi"); let i = 0, timer, paused = false;
   function show(n, instant) {
     i = (n + TESTIMONIALS.length) % TESTIMONIALS.length;
@@ -1373,7 +1313,9 @@ function afterInicio() {
     const swap = $("#tSwap");
     const apply = () => {
       if (!document.body.contains(swap)) return;
-      $("#tN").textContent = pad(i + 1); $("#tText").textContent = tx(d.q); $("#tName").textContent = tx(d.n); $("#tRole").textContent = tx(d.r); { const ini = String(tx(d.n)).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(""); $("#tPic").innerHTML = d.f ? `<img src="${esc(d.f)}" alt="${esc(tx(d.n))}">` : esc(ini); }
+      $("#tN").textContent = pad(i + 1); $("#tText").textContent = tx(d.q); $("#tName").textContent = tx(d.n); $("#tRole").textContent = tx(d.r); { const ini = String(tx(d.n)).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(""), pic = $("#tPic");
+        pic.innerHTML = d.f ? `<img src="${esc(d.f)}" alt="${esc(tx(d.n))}">` : esc(ini);
+        const im = $("img", pic); if (im) im.addEventListener("error", () => { pic.textContent = ini; }, { once: true }); }
       $$("#tProg button").forEach((b, k) => { b.classList.remove("on", "done"); void b.offsetWidth; if (k < i) b.classList.add("done"); if (k === i) b.classList.add("on"); });
       swap.classList.remove("out");
     };
@@ -1403,24 +1345,6 @@ function setupFootCycle() {
   onCleanup(() => clearInterval(t));
 }
 
-/* "Motion for ___": troca a palavra a cada 2,2 s, a nova sobe por baixo */
-function setupRotator() {
-  const box = $("#rot"); if (!box || REDUCE) return;
-  const ws = S("rotWords"); let i = 0, t = 0;
-  const swap = () => {
-    if (document.documentElement.classList.contains("is-loading")) return; // espera a abertura acabar
-    const cur = $(".rot-w:not(.nx)", box); if (!cur) return;
-    i = (i + 1) % ws.length;
-    const nx = document.createElement("span"); nx.className = "rot-w nx in"; nx.textContent = ws[i];
-    box.appendChild(nx);
-    box.style.width = cur.offsetWidth + "px"; void box.offsetWidth;
-    box.style.width = nx.offsetWidth + "px";          // a linha se ajusta ao tamanho da palavra nova
-    nx.classList.remove("in"); cur.classList.add("out");
-    setTimeout(() => { cur.remove(); nx.classList.remove("nx"); box.style.width = ""; }, 820);
-  };
-  const start = setTimeout(() => { swap(); t = setInterval(swap, 2400); }, 3200);
-  onCleanup(() => { clearTimeout(start); clearInterval(t); });
-}
 
 /* =========== Contato =========== */
 function afterContato() {
@@ -1441,7 +1365,7 @@ function afterContato() {
     if (tipoOn === OUTRO && !$("#fMsg").value.trim()) { note.textContent = S("msgObrig"); $("#fMsg").focus(); return; }
     const chip = i => { const c = $$("[data-chips]")[i]; const on = c && $(".chip.on", c); return on ? on.textContent : ""; };
     const body = new URLSearchParams({ "form-name": "contato", bot: $("#fBot").value, nome: $("#fNome").value.trim(), email: $("#fMail").value.trim(),
-      marca: $("#fMarca").value.trim(), tipo: chip(0), mensagem: $("#fMsg").value.trim() });
+      marca: $("#fMarca").value.trim(), tipo: chip(0), link: $("#fLink").value.trim(), mensagem: $("#fMsg").value.trim() });
     /* assunto do e-mail que chega pro Emanuel */
     body.set("subject", "[Dacosta] Novo pedido · " + [body.get("tipo"), body.get("nome")].filter(Boolean).join(" · "));
     btn.disabled = true; note.textContent = S("sending");
@@ -1486,10 +1410,13 @@ function afterTrabalhos() {
     $("#plTitle").textContent = p.nome;
     $("#plSvc").textContent = tx(p.servicos);
     $("#plCount").textContent = `${pad(cur + 1)} / ${pad(PROJECTS.length)}`;
-    $$("#plThumbs .thumb").forEach((t, k) => t.classList.toggle("on", k === cur));
+    $("#plMeta").setAttribute("aria-label", `${pad(cur + 1)} / ${pad(PROJECTS.length)}`);
+    const op = $("#plOpen"); op.href = "/projeto-" + p.id; op.setAttribute("aria-label", `${S("verProjeto")}: ${p.nome}`);
+    $$("#plThumbs .thumb").forEach((t, k) => { t.classList.toggle("on", k === cur); if (k === cur) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
     layers.forEach((l, k) => {
       const on = k === cur;
       l.classList.toggle("on", on);
+      l.setAttribute("aria-hidden", on ? "false" : "true");
       if (l.tagName !== "VIDEO") return;
       if (on) { try { l.currentTime = 0; } catch (e) {} prep(l).then(() => { if (l !== layers[cur]) return; l.muted = muted; const pr = l.play(); if (pr && pr.catch) pr.catch(() => {}); }); }
       else l.pause();
@@ -1497,7 +1424,6 @@ function afterTrabalhos() {
   }
   layers.forEach((l, k) => l.tagName === "VIDEO" && l.addEventListener("ended", () => { if (k === cur) go(cur + 1); }));
   $$("#plThumbs .thumb").forEach(t => t.addEventListener("click", () => go(+t.dataset.i)));
-  $("#plOpen").addEventListener("click", () => navTo("/projeto-" + PROJECTS[cur].id));
   $("#plPrev").addEventListener("click", () => go(cur - 1));
   $("#plNext").addEventListener("click", () => go(cur + 1));
   $("#plMute").addEventListener("click", () => { muted = !muted; const v = active(); if (v.tagName === "VIDEO") { v.muted = muted; if (!muted) v.play().catch(() => {}); } muteIcon(); });
@@ -1506,8 +1432,9 @@ function afterTrabalhos() {
   function wake() { idle(false); clearTimeout(idleT); idleT = setTimeout(() => idle(true), 2000); }
   const onFs = () => { if (document.fullscreenElement) { clearTimeout(idleT); idle(true); } };
   ["mousemove", "pointerdown", "wheel", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
+  stage.addEventListener("focusin", wake);   // navegando pelo teclado, a interface aparece
   document.addEventListener("fullscreenchange", onFs);
-  const onKey = e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); };
+  const onKey = e => { if (/^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || "")) return; if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); };
   addEventListener("keydown", onKey);
   function loop(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
@@ -1529,47 +1456,14 @@ function afterTrabalhos() {
   });
 }
 
-/* =========== painel de vídeos =========== */
-function renderPanel() {
-  let g = "";
-  $("#panelList").innerHTML = SLOTS.map(s => {
-    const m = MEDIA[s.key];
-    const has = Array.isArray(m) ? m.length : !!m;
-    const st = !has ? "Usando o arquivo do site" : Array.isArray(m) ? `${m.length} logo(s)` : m.name;
-    const one = Array.isArray(m) ? m[0] : m;
-    const sw = !has ? "" : one.type.startsWith("video") ? `<video src="${one.url}" muted></video>` : `<img src="${one.url}" alt="">`;
-    const head = s.grp !== g ? `<div class="grp">${s.grp}</div>` : ""; g = s.grp;
-    return `${head}<div class="slot">
-      <div class="sw">${sw}</div>
-      <div class="info"><div class="nm">${s.nome}</div><div class="st${has ? " ok" : ""}">${esc(st)}</div></div>
-      ${has ? `<button type="button" class="rm" data-rm="${s.key}">Tirar</button>` : ""}
-      <label>${has ? "Trocar" : "Testar outro"}<input type="file" accept="${s.accept}" ${s.multi ? "multiple" : ""} data-slot="${s.key}"></label>
-    </div>`;
-  }).join("");
-  $$("#panelList input[type=file]").forEach(inp => inp.addEventListener("change", async () => {
-    const files = [...inp.files]; if (!files.length) return;
-    const key = inp.dataset.slot, multi = SLOTS.find(s => s.key === key).multi;
-    const rec = f => ({ name: f.name, type: f.type || "application/octet-stream", blob: f });
-    if (DB.db) await DB.put(key, multi ? files.map(rec) : rec(files[0]));
-    else MEDIA[key] = toMedia(multi ? files.map(rec) : rec(files[0]));
-    if (DB.db) await loadMedia();
-    renderPanel(); route();
-  }));
-  $$("#panelList [data-rm]").forEach(b => b.addEventListener("click", async () => {
-    if (DB.db) { await DB.del(b.dataset.rm); await loadMedia(); } else delete MEDIA[b.dataset.rm];
-    renderPanel(); route();
-  }));
-}
-$("#fab").addEventListener("click", () => { renderPanel(); $("#panel").classList.add("open"); });
-$("#panelClose").addEventListener("click", () => $("#panel").classList.remove("open"));
-addEventListener("keydown", e => { if (e.key === "Escape") $("#panel").classList.remove("open"); });
 
 /* =========== início =========== */
 /* loading: conta até 100 enquanto o vídeo de abertura carrega (no máximo ~2,6 s) */
 function runLoader() {
   const el = $("#loader");
   if (!el) return;
-  if (REDUCE) { el.remove(); document.documentElement.classList.remove("is-loading"); return; }
+  let seen = false; try { seen = !!sessionStorage.getItem("dcs-intro"); sessionStorage.setItem("dcs-intro", "1"); } catch (e) {}
+  if (REDUCE || seen) { el.remove(); document.documentElement.classList.remove("is-loading"); return; }
   /* vídeo do logo: toca uma vez; a barra acompanha o vídeo e a tela sobe quando ele acaba */
   /* só o vídeo do logo: toca uma vez e a tela sobe quando ele acaba.
      Se o vídeo não tocar (navegador bloqueou), a tela sobe assim que o site estiver pronto. */
@@ -1601,11 +1495,10 @@ async function loadContent() {
       id: i + 1, nome: x.nome || "", cliente: x.cliente || "", duracao: x.duracao || "",
       video: x.video, preview: x.preview || x.video, poster: x.capa || "",
       frames: (x.frames || []).map(f => f && (f.video || f)).filter(Boolean), dark: !!x.rodape_escuro,
-      tipo: x.tipo || "", servicos: x.servicos || "", lede: x.resumo || "", desafio: x.desafio || "", solucao: x.solucao || "",
+      tipo: x.tipo || "", servicos: x.servicos || "", ficha: (x.ficha || []).filter(f => f && f.rotulo && f.valor), lede: x.resumo || "", desafio: x.desafio || "", solucao: x.solucao || "",
       creditos: (x.creditos || []).filter(c => c && c.nome),
       entregas: (x.entregas || []).filter(e => e && (e.pt || e.en)),
     }));
-    SLOTS = SLOTS.filter(s => s.grp !== "Projetos").concat(PROJECTS.map(p => ({ grp: "Projetos", key: "p" + p.id, nome: `${pad(p.id)} · ${p.nome}`, accept: "video/*,image/*" })));
   }
   if (dp && Array.isArray(dp.depoimentos) && dp.depoimentos.length) TESTIMONIALS = dp.depoimentos.map(d => ({ q: d.texto || "", n: d.nome || "", r: d.cargo || "", f: d.foto || "" }));
   if (mc && Array.isArray(mc.marcas) && mc.marcas.length) LOGOS = mc.marcas.filter(m => m.logo).map(m => [m.logo, m.nome || ""]);
@@ -1615,11 +1508,9 @@ async function loadContent() {
 }
 
 (async () => {
-  if (/[?&]painel=1/.test(location.search)) $("#fab").hidden = false;
   await loadContent();
   route();
   runLoader();
-  if (await DB.open()) { await loadMedia(); if (Object.keys(MEDIA).length) route(); }
 })();
 </script>
 </html>

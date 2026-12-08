@@ -1,6 +1,10 @@
 {
   "marcas": [
     {
+      "nome": "MagicPath (Juice)",
+      "logo": "media/logo-juice.png"
+    },
+    {
       "nome": "Workflow Studio",
       "logo": "media/logo-workflow.png"
     },

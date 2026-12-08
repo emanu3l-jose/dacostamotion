@@ -60,6 +60,24 @@ collections:
                 fields:
                   - { name: pt, label: "Português", widget: string }
                   - { name: en, label: "Inglês", widget: string }
+              - name: ficha
+                label: "Ficha do projeto (opcional; se preencher, substitui Cliente / Serviços / Duração / Formato)"
+                label_singular: Item
+                widget: list
+                required: false
+                fields:
+                  - name: rotulo
+                    label: "Rótulo (ex: Prazo / Timeline)"
+                    widget: object
+                    fields:
+                      - { name: pt, label: "Português", widget: string }
+                      - { name: en, label: "Inglês", widget: string }
+                  - name: valor
+                    label: "Valor (ex: 20 dias / 20 days)"
+                    widget: object
+                    fields:
+                      - { name: pt, label: "Português", widget: string }
+                      - { name: en, label: "Inglês", widget: string }
               - name: resumo
                 label: Texto principal do projeto
                 widget: object
