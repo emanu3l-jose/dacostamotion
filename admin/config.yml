@@ -115,7 +115,7 @@ collections:
                     fields:
                       - { name: video, label: "Vídeo (MP4 mudo)", widget: file, required: false }
                       - { name: foto, label: "Foto", widget: image, required: false }
-                      - { name: formato, label: "Formato", widget: select, options: ["16:9", "4:5"], default: "4:5" }
+                      - { name: formato, label: "Formato", widget: select, options: [{ label: "16:9 grande", value: "16:9" }, { label: "16:9 em dupla (lado a lado)", value: "metade" }, { label: "4:5 vertical", value: "4:5" }], default: "4:5" }
                       - name: legenda
                         label: Legenda
                         widget: object

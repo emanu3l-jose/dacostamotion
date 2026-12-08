@@ -18,9 +18,6 @@
           "video": "media/jc-2.mp4"
         },
         {
-          "video": "media/jc-3.mp4"
-        },
-        {
           "video": "media/jc-4.mp4"
         },
         {
@@ -150,16 +147,48 @@
       ],
       "bastidores": {
         "texto": {
-          "en": "Not everything was made on screen. For the paper cards, I printed the layouts and shot them by hand, frame by frame, to keep the real texture of paper in the film.",
-          "pt": "Nem tudo nasceu na tela. Nos cards de papel, imprimi os layouts e fotografei tudo à mão, quadro a quadro, pra manter a textura real do papel no filme."
+          "en": "Every scene started as a puzzle: brand pieces placed along their motion paths, then assembled into the final frame. For the paper cards, I printed the layouts and shot them by hand, frame by frame, to keep the real texture of paper in the film.",
+          "pt": "Cada cena começou como um quebra-cabeça: as peças da marca posicionadas nos seus caminhos de animação e depois montadas no quadro final. Nos cards de papel, imprimi os layouts e fotografei tudo à mão, quadro a quadro, pra manter a textura real do papel no filme."
         },
         "itens": [
           {
             "video": "media/jc-breakdown.mp4",
             "formato": "16:9",
             "legenda": {
-              "en": "Breakdown: layers, type and UI before the final comp.",
-              "pt": "Breakdown: camadas, tipografia e UI antes da composição final."
+              "en": "Breakdown: four scenes with their motion paths and guides.",
+              "pt": "Breakdown: quatro cenas com os caminhos de animação e as guias."
+            }
+          },
+          {
+            "video": "media/jc-quebra-cabeca.mp4",
+            "formato": "metade",
+            "legenda": {
+              "en": "Breakdown: the pieces snapping into place along their paths.",
+              "pt": "Breakdown: as peças se encaixando pelos caminhos de animação."
+            }
+          },
+          {
+            "video": "media/jc-quebra-cabeca-final.mp4",
+            "formato": "metade",
+            "legenda": {
+              "en": "Final: the assembled strip in the film.",
+              "pt": "Final: a faixa montada no filme."
+            }
+          },
+          {
+            "video": "media/jc-card-breakdown.mp4",
+            "formato": "metade",
+            "legenda": {
+              "en": "Breakdown: the prompt card with its guides.",
+              "pt": "Breakdown: o card do prompt com as guias."
+            }
+          },
+          {
+            "video": "media/jc-3.mp4",
+            "formato": "metade",
+            "legenda": {
+              "en": "Final: the prompt card in the film.",
+              "pt": "Final: o card do prompt no filme."
             }
           },
           {

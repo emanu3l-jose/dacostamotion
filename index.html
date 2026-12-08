@@ -567,9 +567,11 @@ a.channel:hover .val { transform: translateX(6px); }
 .bts .wide .m { aspect-ratio: 16/9; }
 .bts .tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .bts .tall .m { aspect-ratio: 4/5; }
+.bts .half { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 40px; }
+.bts .half .m { aspect-ratio: 16/9; }
 .bts .m video, .bts .m img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bts figcaption { font-size: 14px; line-height: 20px; color: var(--dim); max-width: 380px; }
-@media (max-width: 900px) { .bts .tall { grid-template-columns: 1fr; gap: 28px; } .bts { gap: 24px; } }
+@media (max-width: 900px) { .bts .tall, .bts .half { grid-template-columns: 1fr; gap: 28px; } .bts { gap: 24px; } }
 @media (max-width: 560px) { .step .d { min-height: 0; } }
 /* /trabalhos: topo sempre legível sobre vídeo claro */
 .stage .shade-top { height: 200px; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.25) 55%, rgba(0,0,0,0)); }
@@ -1026,11 +1028,12 @@ function btsHTML(p) {
   const b = p.bastidores; if (!b || !(b.itens || []).length) return "";
   const media = it => it.video ? V(it.video) : `<img src="${esc(it.foto)}" alt="${esc(tx(it.legenda) || "")}" loading="lazy">`;
   const fig = (it, cls, k) => `<figure class="${cls}" data-rv="scale" style="transition-delay:${(k % 3) * 90}ms"><div class="m">${media(it)}</div>${it.legenda ? `<figcaption>${esc(tx(it.legenda))}</figcaption>` : ""}</figure>`;
-  const wide = b.itens.filter(it => it.formato === "16:9"), tall = b.itens.filter(it => it.formato !== "16:9");
+  const wide = b.itens.filter(it => it.formato === "16:9"), half = b.itens.filter(it => it.formato === "metade"), tall = b.itens.filter(it => it.formato === "4:5");
   return `<div class="bts">
       <div class="sec-head" style="margin:0" data-rv><p class="label"><span class="sq"></span>${S("bastidores")}</p><p class="sub">${S("comoFoiFeito")}</p></div>
       ${b.texto ? `<p class="bts-txt h2" data-rv>${esc(tx(b.texto))}</p>` : ""}
       ${wide.map((it, k) => fig(it, "wide", k)).join("")}
+      ${half.length ? `<div class="half">${half.map((it, k) => fig(it, "", k)).join("")}</div>` : ""}
       ${tall.length ? `<div class="tall">${tall.map((it, k) => fig(it, "", k)).join("")}</div>` : ""}
     </div>`;
 }
