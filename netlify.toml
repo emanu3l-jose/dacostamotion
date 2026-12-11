@@ -47,6 +47,43 @@
   to = "/orcamento/proposta.html"
   status = 200
 
+# links curtos por rede social (rastreiam origem no Clarity sem poluir a bio)
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/x"
+  to = "/?utm_source=x"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/be"
+  to = "/?utm_source=behance"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/in"
+  to = "/?utm_source=linkedin"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/yt"
+  to = "/?utm_source=youtube"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/wa"
+  to = "/?utm_source=whatsapp"
+  status = 302
+  force = true
+
 # endereços limpos: /contato, /sobre, /projeto-1... abrem o site (arquivos reais têm prioridade)
 [[redirects]]
   from = "/*"
