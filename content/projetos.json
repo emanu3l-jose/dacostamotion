@@ -1,8 +1,8 @@
 {
   "projetos": [
     {
-      "nome": "MagicPath (Juice)",
-      "cliente": "MagicPath",
+      "nome": "Juice",
+      "cliente": "Juice",
       "duracao": "1:14",
       "video": "media/juice.mp4",
       "preview": "media/prev-juice.mp4",
@@ -52,8 +52,8 @@
             "en": "Client"
           },
           "valor": {
-            "pt": "MagicPath (Juice)",
-            "en": "MagicPath (Juice)"
+            "pt": "Juice",
+            "en": "Juice"
           }
         },
         {
@@ -98,8 +98,8 @@
         }
       ],
       "resumo": {
-        "pt": "Juice é a campanha de lançamento ousada da MagicPath, com design de Alexandr Socoloff. Fui chamado pra transformar o sistema de marca estático num filme de lançamento cheio de energia — entregue em 20 dias e passando de 4M+ views nas primeiras 48 horas.",
-        "en": "Juice is MagicPath’s bold launch campaign designed by Alexandr Socoloff. I was brought in to turn the static brand system into a high-energy launch film — completed in 20 days and crossing 4M+ views in its first 48 hours."
+        "pt": "Juice é a campanha de lançamento de uma nova ferramenta de design com IA, com direção de arte de Alexandr Socoloff (Produx Design). Fui chamado pra transformar o sistema de marca estático num filme de lançamento cheio de energia — entregue em 20 dias e passando de 4M+ views nas primeiras 48 horas.",
+        "en": "Juice is the launch campaign for a bold new AI design tool art-directed by Alexandr Socoloff (Produx Design). I was brought in to turn the static brand system into a high-energy launch film — completed in 20 days and crossing 4M+ views in its first 48 hours."
       },
       "desafio": {
         "pt": "Traduzir uma identidade visual vibrante e cheia de detalhes (UI, ilustrações editoriais e tipografia expressiva) num filme de lançamento acelerado, sem perder clareza nem animar demais o design.",
