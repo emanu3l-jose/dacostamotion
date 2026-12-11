@@ -1,15 +1,30 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<script>(function(){var d=document.documentElement;d.classList.add("is-loading");try{if(sessionStorage.getItem("dcs-intro"))d.classList.add("no-intro")}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/">
-<title>DacostaStudio</title>
+<title>DacostaStudio — Brand Motion &amp; Launch Films for Studios &amp; Startups</title>
+<meta name="description" content="Emanuel Costa (DacostaStudio) — Brand motion designer partnering with design studios &amp; SaaS teams to turn brand identities into launch films and motion systems. 4M+ launch views.">
+<link rel="canonical" href="https://dacostamotion.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DacostaStudio">
+<meta property="og:url" content="https://dacostamotion.com/">
+<meta property="og:title" content="DacostaStudio — Motion that respects the brand.">
+<meta property="og:description" content="Launch films &amp; motion systems for design studios and startups. 4M+ launch views. Async-first, delivered launch-ready.">
+<meta property="og:image" content="https://dacostamotion.com/media/poster-capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DacostaStudio — Motion that respects the brand.">
+<meta name="twitter:description" content="Launch films &amp; motion systems for design studios and startups. 4M+ launch views.">
+<meta name="twitter:image" content="https://dacostamotion.com/media/poster-capa.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DacostaStudio","alternateName":"Emanuel Costa — Brand Motion Designer","url":"https://dacostamotion.com/","image":"https://dacostamotion.com/media/poster-capa.jpg","description":"Brand motion design, launch films, and motion identity systems for design studios and startups.","sameAs":["https://www.instagram.com/dacostamotion/","https://www.behance.net/dacostamotion","https://www.linkedin.com/in/dacostamotion/"]}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="media/poster-capa.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: portfólio de motion — identidade fixa (papel branco, tinta preta, rodapé escuro). Páginas trocadas por hash; Início guiado pelo scroll. */
@@ -577,17 +592,36 @@ a.channel:hover .val { transform: translateX(6px); }
 .stage .shade-top { height: 200px; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.25) 55%, rgba(0,0,0,0)); }
 .stage .topbar > a:first-child, .stage .nav-mid, .stage .lang { mix-blend-mode: normal; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .stage .pill { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(0,0,0,.18); }
-.stage .meta .open { text-decoration: none; }
+.stage .meta .open { text-decoration: none; white-space: nowrap; }
+/* ---------- rodada 6: conversão acima da dobra, mobile fix, performance ---------- */
+.hero-video { z-index: 2; }
+.hero-acts { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .82s both; }
+.hero-b1, .hero-b2 { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 12px; line-height: 16px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.hero-b1 { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+.hero-b1:hover { background: #333; border-color: #333; transform: translateY(-1px); }
+.hero-b2 { background: transparent; color: var(--ink); border: 1px solid var(--hair); }
+.hero-b2:hover { border-color: var(--ink); background: rgba(17,17,17,.04); transform: translateY(-1px); }
+.hero-title .display .w { padding-bottom: .12em; margin-bottom: -.12em; }
+.work-cover { border: 1px solid var(--hair); }
+.stage .shade-bot { background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.82)); }
+.field.err input, .field.err textarea { border-bottom-color: #d9381e; }
+#sendNote.err { color: #d9381e; }
+#sendNote.ok { color: #166534; }
+@media (max-width: 700px) {
+  .hero-title { top: calc(100px + env(safe-area-inset-top, 0px)); gap: 14px; }
+  .hero-h1 { font-size: clamp(27px, 7.4vw, 38px); line-height: 1.08; }
+  .hero-b1, .hero-b2 { padding: 11px 16px; font-size: 11px; }
+  .c-hero .arc { display: none; }
+}
+@media (max-width: 900px) {
+  .c-hero .arc { opacity: .28; pointer-events: none; }
+  .stage .meta h1 { font-size: clamp(28px, 8vw, 42px); }
+  .stage .bottombar { gap: 14px; padding-bottom: calc(24px + env(safe-area-inset-bottom,0px)); }
+  .stage .thumbrow { max-width: 100%; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-acts { animation: none; } }
 </style>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <video class="ld-video" id="ldVideo" muted playsinline webkit-playsinline preload="auto" aria-hidden="true">
-    <source src="media/loader.webm" type="video/webm"><source src="media/loader.mp4" type="video/mp4">
-  </video>
-  <script>/* celular em pé: usa a versão quadrada do logo, que fica centralizada e maior */
-  (function () { var v = document.getElementById("ldVideo"); if (!v || !matchMedia("(orientation: portrait)").matches) return;
-    v.querySelectorAll("source").forEach(function (s) { s.src = s.getAttribute("src").replace("loader.", "loader-sq."); }); v.load(); })();</script>
-</div>
 <!-- formulário "fantasma" pro Netlify reconhecer o contato na publicação; o visível é desenhado pelo script -->
 <form name="contato" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
   <input type="hidden" name="form-name" value="contato">
@@ -642,14 +676,14 @@ const STR = {
   cSub: { pt: "Não precisa de call pra começar. Envie seu brand deck ou ideia abaixo — respondo em até 24h com os próximos passos e orçamento.", en: "No call required to start. Share your brand deck or idea below — I’ll get back to you within 24h with next steps and a quote." },
   novo: { pt: "Novo Projeto", en: "New Project" }, brief: { pt: "Briefing do projeto", en: "Project brief" }, leva: { pt: "Leva 2 minutos", en: "Takes 2 minutes" },
   fLink: { pt: "Link do Figma / Brand Deck (opcional)", en: "Link to Figma / Brand Deck (optional)" }, fLinkPh: { pt: "figma.com/... ou link do Notion / Drive", en: "figma.com/... or Notion / Drive link" },
-  fNome: { pt: "Seu nome", en: "Your name" }, fNomePh: { pt: "Como posso te chamar?", en: "What should I call you?" },
-  fMail: { pt: "E-mail", en: "Email" }, fMailPh: { pt: "voce@empresa.com", en: "you@company.com" },
+  fNome: { pt: "Seu nome *", en: "Your name *" }, fNomePh: { pt: "Como posso te chamar?", en: "What should I call you?" },
+  fMail: { pt: "E-mail *", en: "Email *" }, fMailPh: { pt: "voce@empresa.com", en: "you@company.com" },
   fMarca: { pt: "Marca / empresa", en: "Brand / company" }, fMarcaPh: { pt: "Nome da marca", en: "Brand name" },
   fTipo: { pt: "Tipo de projeto", en: "Project type" },
   tipos: { pt: ["Filme de lançamento", "Marca em movimento", "Animação de logo", "Vídeo de produto / SaaS", "Outro"], en: ["Launch Film", "Brand in Motion", "Logo Animation", "Product / SaaS Video", "Other"] },
   msgObrig: { pt: "Conta a tua ideia na mensagem pra eu entender o projeto.", en: "Tell me your idea in the message so I can understand the project." },
   fMsg: { pt: "Mensagem", en: "Message" }, fMsgPh: { pt: "Conta a ideia, o prazo e onde o vídeo vai aparecer.", en: "Share the idea, the deadline and where the video will live." },
-  enviar: { pt: "Enviar briefing do projeto", en: "Send project brief" }, ouEscreve: { pt: "Ou escreve direto pro e-mail ao lado.", en: "Or write straight to the email on the side." },
+  enviar: { pt: "Enviar briefing do projeto", en: "Send project brief" }, ouEscreve: { pt: "Ou chama direto no WhatsApp ou e-mail ao lado.", en: "Or reach out directly via WhatsApp or email." },
   sendOk: { pt: "Mensagem enviada. Te respondo em breve!", en: "Message sent. I'll get back to you soon!" },
   sending: { pt: "Enviando…", en: "Sending…" },
   sendFail: { pt: "Não consegui enviar agora. Tenta de novo ou me chama por e-mail.", en: "Couldn't send right now. Try again or email me." },
@@ -678,6 +712,14 @@ const LINKS = {
   behance: "https://www.behance.net/dacostamotion",
   linkedin: "https://www.linkedin.com/in/dacostamotion/",
 };
+/* Opcional: cole aqui o ID do Microsoft Clarity (gratuito em clarity.microsoft.com) para rastrear origem das visitas e gravações de sessão */
+const CLARITY_ID = "";
+if (CLARITY_ID) {
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+}
+const waHref = () => LINKS.whatsapp + "?text=" + encodeURIComponent(L === "pt"
+  ? "Oi Emanuel! Vi seu portfólio e quero conversar sobre um projeto de motion."
+  : "Hey Emanuel! Saw your portfolio and would love to chat about a motion project.");
 let GERAL = { video_abertura: "media/capa.mp4", capa_abertura: "media/poster-capa.jpg" };
 let PROJECTS = [
   { id: 1, slug: "workflow", dark: true, nome: "Workflow Studio", cliente: "Workflow Studio", duracao: "0:40",
@@ -793,7 +835,7 @@ function headerHTML(active, extra = "") {
 function footerHTML() {
   return `<footer class="foot">
     <div class="foot-video">
-      ${PROJECTS.map((p, i) => `<video class="${i ? "" : "on"}" src="${p.preview}" poster="${p.poster}" muted loop playsinline webkit-playsinline autoplay preload="auto" data-brand="${esc(p.nome)}" ${p.dark ? "data-dark" : ""}></video>`).join("")}
+      ${PROJECTS.map((p, i) => `<video class="${i ? "" : "on"}" src="${p.preview}" poster="${p.poster}" muted loop playsinline webkit-playsinline autoplay preload="none" data-brand="${esc(p.nome)}" ${p.dark ? "data-dark" : ""}></video>`).join("")}
       <span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="arc d"></span>
       <span class="ln t"></span><span class="ln b"></span>
       <span class="mk" style="left:calc(50% - 483px);top:117px"></span><span class="mk" style="left:calc(50% + 477px);top:117px"></span>
@@ -806,7 +848,7 @@ function footerHTML() {
     </div>
     <div class="wrap foot-cols">
       <div class="col main"><span class="fl">${S("contatoL")}</span><a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><span class="item" style="font-size:15px">${S("respondo")}</span></div>
-      <div class="col"><span class="fl">${S("redes")}</span><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="${LINKS.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>${L === "pt" ? `<a href="${LINKS.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ""}</div>
+      <div class="col"><span class="fl">${S("redes")}</span><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="${LINKS.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       <div class="col"><span class="fl">${S("navegacao")}</span>${["inicio", "trabalhos", "sobre", "contato"].map(k => `<a href="${k === "inicio" ? "/" : "/" + k}">${tx(STR.nav[k])}</a>`).join("")}</div>
     </div>
     <div class="wrap foot-bar"><span>© 2026 DacostaStudio</span><span>${S("sempre")}</span><button type="button" data-top>${S("topo")}</button></div>
@@ -839,6 +881,7 @@ function inicioHTML() {
           <p class="label"><span class="dia"></span>${S("heroLabel")}</p>
           <h1 class="display hero-h1">${heroWords()}</h1>
           <p class="proof">${S("heroProof")}</p>
+          <div class="hero-acts"><a class="hero-b1" href="/contato">${S("entrar")} <span aria-hidden="true">→</span></a><a class="hero-b2" href="${waHref()}" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="hero-video" id="heroVideo">
           ${V(GERAL.video_abertura, { id: "reelVideo", poster: GERAL.capa_abertura, preload: "auto" })}
@@ -993,11 +1036,11 @@ function contatoHTML() {
       <div class="channels">
         <p class="label"><span class="sq"></span>${S("canais")}</p>
         <div style="height:24px"></div>
-        <div class="channel"><div class="top"><span>${S("fMail")}</span><b><button type="button" id="copyMail">${S("copiar")}</button></b></div><a class="val" href="mailto:${LINKS.email}">${LINKS.email}</a></div>
+        <div class="channel"><div class="top"><span>${S("fMail").replace(" *", "")}</span><b><button type="button" id="copyMail">${S("copiar")}</button></b></div><a class="val" href="mailto:${LINKS.email}">${LINKS.email}</a></div>
+        <a class="channel" href="${waHref()}" target="_blank" rel="noopener"><div class="top"><span>WhatsApp</span><b>${S("abrir")}</b></div><div class="val">+55 (88) 99365-4850</div></a>
         <a class="channel" href="${LINKS.instagram}" target="_blank" rel="noopener"><div class="top"><span>Instagram</span><b>${S("abrir")}</b></div><div class="val">@dacostamotion</div></a>
         <a class="channel" href="${LINKS.behance}" target="_blank" rel="noopener"><div class="top"><span>Behance</span><b>${S("abrir")}</b></div><div class="val">behance.net/dacostamotion</div></a>
         <a class="channel" href="${LINKS.linkedin}" target="_blank" rel="noopener"><div class="top"><span>LinkedIn</span><b>${S("abrir")}</b></div><div class="val">in/dacostamotion</div></a>
-        ${L === "pt" ? `<a class="channel secondary" href="${LINKS.whatsapp}" target="_blank" rel="noopener"><div class="top"><span>WhatsApp</span><b>${S("abrir")}</b></div><div class="val">+55 (88) 99365-4850</div></a>` : ""}
         <div class="channel"><div class="top"><span>${S("base")}</span><b class="js-clock">${brTime()}</b></div><div class="val">${S("remoto")}</div></div>
       </div>
     </section>
@@ -1098,9 +1141,9 @@ function projetoHTML(id) {
 /* =========== TRABALHOS (tela cheia) =========== */
 let plIndex = 0;
 function trabalhosHTML() {
-  return `<div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="${tx(STR.nav.trabalhos)}">
+  return `<main class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="${tx(STR.nav.trabalhos)}">
     ${PROJECTS.map((p, i) => { const m = projVideo(p); return m.type.startsWith("video")
-      ? `<video class="layer pl-l" data-i="${i}" aria-hidden="true" tabindex="-1" src="${m.url}" poster="${p.poster}" playsinline webkit-playsinline muted preload="${SMALL && i !== plIndex ? "metadata" : "auto"}"></video>`
+      ? `<video class="layer pl-l" data-i="${i}" aria-hidden="true" tabindex="-1" src="${m.url}" poster="${p.poster}" playsinline webkit-playsinline muted preload="${i === plIndex ? "auto" : "metadata"}"></video>`
       : `<img class="layer pl-l" data-i="${i}" aria-hidden="true" src="${m.url}" alt="">`; }).join("")}
     <div class="ui">
       <div class="shade-top"></div><div class="shade-bot"></div>
@@ -1130,7 +1173,7 @@ function trabalhosHTML() {
     </div>
     <div class="hint" id="plHint">${S("hint")}</div>
     <div class="progress"><i id="plBar"></i></div>
-  </div>`;
+  </main>`;
 }
 
 /* =========== scroll: revelar + efeitos do Início =========== */
@@ -1177,28 +1220,30 @@ function scrollFx() {
     const p = REDUCE ? 0 : clamp(-r.top / total);
     const e = ease(clamp(p / .62));
     const gut = innerWidth < 900 ? 20 : 60;
-    const t0 = ht.offsetTop + ht.offsetHeight + (innerWidth < 900 ? 36 : 48);
+    const t0 = ht.offsetTop + ht.offsetHeight + (innerWidth < 900 ? 24 : 36);
     const W = innerWidth, mv = $$(":scope > video, :scope > canvas", hv);
     if (vh > W) {
-      /* em pé: a moldura começa com o formato exato do vídeo (16:9, sem sobra) e abre pra tela toda;
-         o vídeo acompanha e termina ocupando a largura inteira, no centro */
-      const w0 = W - gut * 2, h0 = w0 * 9 / 16, h1 = W * 9 / 16;
-      const top0 = Math.min(t0, vh - h0 - 20), side = lerp(gut, 0, e);
+      /* em pé: começa sempre abaixo do título + CTAs (nunca corta o H1) e abre pra tela toda */
+      const w0 = W - gut * 2, availH = Math.max(120, vh - t0 - 20);
+      const h0 = Math.min(w0 * 9 / 16, availH), h1 = W * 9 / 16;
+      const top0 = t0, side = lerp(gut, 0, e);
       hv.style.setProperty("--t", lerp(top0, 0, e) + "px"); hv.style.setProperty("--s", side + "px");
       hv.style.setProperty("--b", lerp(Math.max(0, vh - top0 - h0), 0, e) + "px"); hv.style.setProperty("--r", lerp(6, 0, e) + "px");
       const vt = lerp(top0, (vh - h1) / 2, e), h = lerp(h0, h1, e);
       mv.forEach(m => { m.classList.add("fit"); Object.assign(m.style, { top: vt + "px", left: side + "px", width: (W - side * 2) + "px", height: h + "px" }); });
     } else {
       mv.forEach(m => { if (m.classList.contains("fit")) { m.classList.remove("fit"); m.style.top = m.style.left = m.style.width = m.style.height = ""; } });
-      hv.style.setProperty("--t", lerp(Math.min(t0, vh * .62), 0, e) + "px");
+      hv.style.setProperty("--t", lerp(Math.min(t0, Math.max(t0, vh * .62)), 0, e) + "px");
       hv.style.setProperty("--s", lerp(gut, 0, e) + "px");
       hv.style.setProperty("--b", lerp(innerWidth < 900 ? 20 : 24, 0, e) + "px");
       hv.style.setProperty("--r", lerp(6, 0, e) + "px");
     }
     ht.style.transform = `translateY(${-e * 40}px)`;
-    const ws = $$(".display .w > span", ht), lb = $(".label", ht), pf = $(".proof", ht);
+    ht.style.opacity = String(clamp(1 - e * 3.2));
+    const ws = $$(".display .w > span", ht), lb = $(".label", ht), pf = $(".proof", ht), acts = $(".hero-acts", ht);
     if (lb) lb.style.opacity = String(clamp(1 - e * 4));
     if (pf) pf.style.opacity = String(clamp(1 - e * 4));
+    if (acts) { acts.style.opacity = String(clamp(1 - e * 4)); acts.style.pointerEvents = e > .18 ? "none" : ""; }
     ws.forEach((w, k) => {
       const q = clamp(e * 2.2 - k * .16);
       if (q > 0) { w.style.animation = "none"; w.style.transform = `translateY(${-q * 105}%)`; }
@@ -1386,10 +1431,15 @@ function afterContato() {
   $("#cForm").addEventListener("submit", async e => {
     e.preventDefault();
     const note = $("#sendNote"), btn = $(".send-btn");
-    const ok = $("#fNome").value.trim() && /\S+@\S+\.\S+/.test($("#fMail").value);
-    if (!ok) { note.textContent = S("sendErr"); return; }
+    const nomeOk = !!$("#fNome").value.trim(), mailOk = /\S+@\S+\.\S+/.test($("#fMail").value);
+    $("#fNome").closest(".field").classList.toggle("err", !nomeOk);
+    $("#fMail").closest(".field").classList.toggle("err", !mailOk);
+    note.classList.remove("err", "ok");
+    if (!nomeOk || !mailOk) { note.textContent = S("sendErr"); note.classList.add("err"); (!nomeOk ? $("#fNome") : $("#fMail")).focus(); return; }
     const tipoOn = $$(".chip", tipos).findIndex(c => c.classList.contains("on"));
-    if (tipoOn === OUTRO && !$("#fMsg").value.trim()) { note.textContent = S("msgObrig"); $("#fMsg").focus(); return; }
+    const msgOk = tipoOn !== OUTRO || !!$("#fMsg").value.trim();
+    $("#fMsg").closest(".field").classList.toggle("err", !msgOk);
+    if (!msgOk) { note.textContent = S("msgObrig"); note.classList.add("err"); $("#fMsg").focus(); return; }
     const chip = i => { const c = $$("[data-chips]")[i]; const on = c && $(".chip.on", c); return on ? on.textContent : ""; };
     const body = new URLSearchParams({ "form-name": "contato", bot: $("#fBot").value, nome: $("#fNome").value.trim(), email: $("#fMail").value.trim(),
       marca: $("#fMarca").value.trim(), tipo: chip(0), link: $("#fLink").value.trim(), mensagem: $("#fMsg").value.trim() });
@@ -1399,8 +1449,8 @@ function afterContato() {
     try {
       const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
       if (!r.ok) throw new Error(r.status);
-      note.textContent = S("sendOk"); $("#cForm").reset();
-    } catch (err) { note.textContent = S("sendFail"); }
+      note.textContent = S("sendOk"); note.classList.add("ok"); $("#cForm").reset();
+    } catch (err) { note.textContent = S("sendFail"); note.classList.add("err"); }
     btn.disabled = false;
   });
   $("#copyMail").addEventListener("click", async e => {
@@ -1538,7 +1588,7 @@ async function loadContent() {
 (async () => {
   await loadContent();
   route();
-  runLoader();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueScroll);
 })();
 </script>
 </html>
